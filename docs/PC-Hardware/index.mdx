@@ -1,7 +1,17 @@
 ---
-title: PC Hardware
-description: Chia sẻ kiến thức, kinh nghiệm build PC, đánh giá linh kiện và tối ưu hệ thống máy tính.
+title: "PC Hardware - Cẩm nang Build PC, Đánh giá Linh kiện & Tối ưu Hệ thống"
+sidebar_label: "Tổng quan PC Hardware"
+description: "Cẩm nang phần cứng máy tính thực chiến từ A-Z: kinh nghiệm lựa chọn linh kiện, tư vấn cấu hình Build PC Gaming, Workstation, AI Local, bảng xếp hạng PSU Tier List và xử lý sự cố phần cứng."
 slug: /PC-Hardware
+keywords:
+  - pc hardware
+  - build pc
+  - linh kiện máy tính
+  - psu tier list
+  - đánh giá phần cứng
+  - tối ưu bios
+  - sửa lỗi máy tính
+  - cấu hình pc gaming workstation ai
 ---
 
 import Link from '@docusaurus/Link';
@@ -11,120 +21,121 @@ import Link from '@docusaurus/Link';
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 190px;
+  min-height: 195px;
   padding: 22px;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 14px;
   background: var(--ifm-card-background-color);
   color: var(--ifm-font-color-base);
   text-decoration: none !important;
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pc-category-card:hover {
   color: var(--ifm-font-color-base);
   text-decoration: none;
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: var(--ifm-color-primary);
-  box-shadow: 0 8px 24px rgba(0,0,0,.09);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 }
 
 .pc-category-icon {
   font-size: 30px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  line-height: 1;
 }
 
 .pc-category-title {
-  font-size: 19px;
+  font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
+  color: var(--ifm-heading-color);
 }
 
 .pc-category-desc {
-  font-size: 14px;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--ifm-color-emphasis-700);
   flex: 1;
+  margin: 0;
 }
 
 .pc-category-link {
-  margin-top: 18px;
-  font-size: 13px;
+  margin-top: 16px;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--ifm-color-primary);
+  transition: transform 0.2s ease;
+  display: inline-block;
 }
 
 .pc-category-card:hover .pc-category-link {
   transform: translateX(4px);
 }
-
-.pc-category-link {
-  transition: transform .2s ease;
-}
 `}</style>
 
-# PC Hardware
+# PC Hardware – Kiến thức Phần cứng & Kinh nghiệm Build PC
 
-Chia sẻ kiến thức về phần cứng máy tính, kinh nghiệm lựa chọn linh kiện, build PC, đánh giá hiệu năng và xử lý các vấn đề thường gặp.
+Chuyên mục tổng hợp kiến thức chuyên sâu về **phần cứng máy tính (PC Hardware)**, kinh nghiệm lựa chọn linh kiện, tự tay lắp ráp (Build PC), đánh giá hiệu năng thực tế và chẩn đoán các sự cố thường gặp.
 
-Từ máy tính văn phòng, gaming PC đến workstation và hệ thống AI chạy local, nội dung tập trung vào tính thực tế, hiệu năng và chi phí đầu tư.
+Từ cấu hình máy tính văn phòng, **Gaming PC** đến **Workstation đồ họa** và hệ thống **chạy mô hình AI Local**, toàn bộ nội dung đều tập trung vào tính thực tiễn, sự ổn định lâu dài và tối ưu hiệu năng trên giá thành (P/P).
 
-## Danh mục
+## Danh mục chuyên đề
 
 <div className="row">
 
   <div className="col col--6 margin-bottom--md">
-    <Link className="pc-category-card" to="/PC-Hardware/build-pc/">
+    <Link className="pc-category-card" to="/docs/PC-Hardware/build-pc">
       <div className="pc-category-icon">🖥️</div>
-      <div className="pc-category-title">Build PC</div>
-      <div className="pc-category-desc">
-        Lựa chọn linh kiện, xây dựng cấu hình và cân đối ngân sách cho từng nhu cầu sử dụng.
-      </div>
-      <div className="pc-category-link">Khám phá danh mục →</div>
+      <h3 className="pc-category-title">Build PC</h3>
+      <p className="pc-category-desc">
+        Tư vấn lựa chọn linh kiện đồng bộ, xây dựng cấu hình tối ưu và cân đối ngân sách cho từng nhu cầu: Gaming, Đồ họa, Lập trình và AI.
+      </p>
+      <span className="pc-category-link">Khám phá danh mục →</span>
     </Link>
   </div>
 
   <div className="col col--6 margin-bottom--md">
-    <Link className="pc-category-card" to="/PC-Hardware/linh-kien/">
+    <Link className="pc-category-card" to="/docs/PC-Hardware/linh-kien">
       <div className="pc-category-icon">🔧</div>
-      <div className="pc-category-title">Linh kiện máy tính</div>
-      <div className="pc-category-desc">
-        Tìm hiểu CPU, GPU, mainboard, RAM, SSD, PSU và hệ thống tản nhiệt.
-      </div>
-      <div className="pc-category-link">Khám phá danh mục →</div>
+      <h3 className="pc-category-title">Linh kiện máy tính</h3>
+      <p className="pc-category-desc">
+        Phân tích thông số kỹ thuật và cách chọn CPU, GPU, Mainboard, RAM, SSD, nguồn máy tính (PSU) cùng hệ thống tản nhiệt.
+      </p>
+      <span className="pc-category-link">Khám phá danh mục →</span>
     </Link>
   </div>
 
   <div className="col col--6 margin-bottom--md">
-    <Link className="pc-category-card" to="/PC-Hardware/tier-list/">
+    <Link className="pc-category-card" to="/docs/PC-Hardware/tier-list">
       <div className="pc-category-icon">🏆</div>
-      <div className="pc-category-title">Tier List</div>
-      <div className="pc-category-desc">
-        Bảng xếp hạng, phân loại và so sánh linh kiện dựa trên chất lượng, hiệu năng và giá trị sử dụng.
-      </div>
-      <div className="pc-category-link">Khám phá danh mục →</div>
+      <h3 className="pc-category-title">Bảng xếp hạng (Tier List)</h3>
+      <p className="pc-category-desc">
+        Bảng xếp hạng, phân cấp chất lượng linh kiện (PSU Tier List, SSD, Mainboard) dựa trên linh kiện nội thất và bài đo kiểm độc lập.
+      </p>
+      <span className="pc-category-link">Khám phá danh mục →</span>
     </Link>
   </div>
 
   <div className="col col--6 margin-bottom--md">
-    <Link className="pc-category-card" to="/PC-Hardware/huong-dan/">
+    <Link className="pc-category-card" to="/docs/PC-Hardware/huong-dan">
       <div className="pc-category-icon">📚</div>
-      <div className="pc-category-title">Hướng dẫn kỹ thuật</div>
-      <div className="pc-category-desc">
-        Hướng dẫn lắp ráp PC, thiết lập BIOS, tối ưu hệ thống và kiểm tra hiệu năng.
-      </div>
-      <div className="pc-category-link">Khám phá danh mục →</div>
+      <h3 className="pc-category-title">Hướng dẫn kỹ thuật</h3>
+      <p className="pc-category-desc">
+        Quy trình lắp ráp PC chuẩn kỹ thuật, đi dây gọn đẹp, thiết lập BIOS/UEFI (EXPO/XMP, PBO, Undervolt) và benchmark hiệu năng.
+      </p>
+      <span className="pc-category-link">Khám phá danh mục →</span>
     </Link>
   </div>
 
   <div className="col col--6 margin-bottom--md">
-    <Link className="pc-category-card" to="/PC-Hardware/troubleshooting/">
+    <Link className="pc-category-card" to="/docs/PC-Hardware/troubleshooting">
       <div className="pc-category-icon">🛠️</div>
-      <div className="pc-category-title">Sửa lỗi phần cứng</div>
-      <div className="pc-category-desc">
-        Tổng hợp lỗi phần cứng, lỗi khởi động, lỗi nhiệt độ và kinh nghiệm kiểm tra, xử lý sự cố.
-      </div>
-      <div className="pc-category-link">Khám phá danh mục →</div>
+      <h3 className="pc-category-title">Chẩn đoán & Sửa lỗi phần cứng</h3>
+      <p className="pc-category-desc">
+        Tổng hợp các lỗi phần cứng phổ biến: máy không lên hình, đèn báo lỗi Debug LED, quá nhiệt, sập nguồn và quy trình tự kiểm tra tại nhà.
+      </p>
+      <span className="pc-category-link">Khám phá danh mục →</span>
     </Link>
   </div>
 
@@ -132,13 +143,13 @@ Từ máy tính văn phòng, gaming PC đến workstation và hệ thống AI ch
 
 ## Nội dung nổi bật
 
-- **PSU Tier List** – Phân loại và tra cứu chất lượng nguồn máy tính.
-- **Hướng dẫn chọn linh kiện** – Lựa chọn linh kiện tương thích và phù hợp ngân sách.
-- **Cấu hình PC tham khảo** – Gaming, đồ họa, lập trình và AI.
-- **Tối ưu hệ thống** – BIOS, driver, nhiệt độ và hiệu năng.
+- **[PSU Tier List Việt Hóa](/docs/PC-Hardware/tier-list/psu-tier-list)** – Công cụ tra cứu, lọc và phân loại hơn 1.400 bộ nguồn máy tính từ Tier A+ đến Tier F.
+- **[Hướng dẫn chọn linh kiện](/docs/PC-Hardware/linh-kien)** – Nguyên tắc kiểm tra độ tương thích giữa các linh kiện và phân bổ ngân sách hợp lý.
+- **[Cấu hình PC tham khảo](/docs/PC-Hardware/build-pc)** – Các bộ cấu hình mẫu tối ưu cho Gaming, dựng phim, lập trình và chạy AI/LLM.
+- **[Tối ưu hệ thống](/docs/PC-Hardware/huong-dan)** – Tinh chỉnh BIOS, cập nhật firmware, kiểm soát nhiệt độ và độ ồn hệ thống.
 
 ---
 
 <small>
-Nội dung được tổng hợp từ quá trình tìm hiểu, thử nghiệm thực tế và các nguồn tài liệu kỹ thuật. Thông tin có thể được cập nhật khi linh kiện, giá bán và công nghệ thay đổi.
+Nội dung được tổng hợp từ quá trình tìm hiểu, thử nghiệm thực tế và các nguồn tài liệu kỹ thuật uy tín. Thông tin sẽ được cập nhật thường xuyên khi thế hệ linh kiện, giá bán và công nghệ mới ra mắt.
 </small>

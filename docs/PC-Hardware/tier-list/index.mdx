@@ -1,276 +1,289 @@
 ---
-title: Tier List
-description: Bảng xếp hạng và đánh giá linh kiện PC, giúp lựa chọn phần cứng phù hợp.
+title: Hardware Tier List - Bảng xếp hạng & Đánh giá Linh kiện PC
+sidebar_label: Tier List
+description: Hệ thống bảng xếp hạng và cơ sở dữ liệu phần cứng PC (PSU Tier List, GPU, CPU, SSD). Tra cứu, so sánh và đánh giá chất lượng linh kiện trước khi build cấu hình máy tính.
 slug: /PC-Hardware/tier-list
+keywords:
+  - hardware tier list
+  - bảng xếp hạng linh kiện pc
+  - psu tier list tiếng việt
+  - gpu tier list
+  - cpu tier list
+  - ssd tier list
+  - đánh giá phần cứng máy tính
 ---
 
 import Link from '@docusaurus/Link';
 
-<div className="container">
-  <div style={{
-    padding: '48px 32px',
-    borderRadius: '20px',
-    background: 'linear-gradient(135deg, #111827 0%, #1e3a5f 55%, #164e63 100%)',
-    color: '#ffffff',
-    marginBottom: '36px',
-    overflow: 'hidden'
-  }}>
-    <div style={{
-      fontSize: '13px',
-      fontWeight: 700,
-      letterSpacing: '2px',
-      color: '#67e8f9',
-      marginBottom: '14px'
-    }}>
-      PC HARDWARE / DATABASE
-    </div>
+<style>{`
+.tl-hero {
+  padding: 48px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #111827 0%, #1e3a5f 55%, #164e63 100%);
+  color: #ffffff;
+  margin-bottom: 36px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
 
-    <h1 style={{
-      color: '#ffffff',
-      fontSize: 'clamp(32px, 5vw, 48px)',
-      fontWeight: 800,
-      marginBottom: '14px'
-    }}>
-      Hardware Tier List
-    </h1>
+.tl-hero-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #67e8f9;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
 
-    <p style={{
-      color: '#cbd5e1',
-      fontSize: '17px',
-      maxWidth: '680px',
-      lineHeight: 1.8,
-      marginBottom: '24px'
-    }}>
-      Hệ thống bảng xếp hạng và cơ sở dữ liệu phần cứng PC.
-      Tra cứu, so sánh và đánh giá linh kiện trước khi lựa chọn
-      cấu hình máy tính.
+.tl-hero-title {
+  color: #ffffff !important;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.tl-hero-desc {
+  color: #cbd5e1;
+  font-size: 17px;
+  max-width: 680px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.tl-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tl-badge {
+  background: rgba(22, 78, 99, 0.85);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  color: #a5f3fc;
+  padding: 6px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.tl-card {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--ifm-card-background-color);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tl-card-active:hover {
+  transform: translateY(-4px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.tl-card-disabled {
+  opacity: 0.72;
+}
+
+.tl-card-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.tl-status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.tl-status-available {
+  color: #0891b2;
+}
+
+[data-theme='dark'] .tl-status-available {
+  color: #22d3ee;
+}
+
+.tl-status-soon {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.tl-card-title {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tl-card-desc {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  flex: 1;
+  text-align: left;
+}
+
+.tl-card-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.tl-card-active:hover .tl-card-cta {
+  transform: translateX(4px);
+}
+
+.tl-steps-box {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--ifm-background-surface-color);
+}
+
+.tl-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.tl-step-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+  margin-bottom: 6px;
+}
+
+.tl-note-box {
+  padding: 18px 20px;
+  border-left: 4px solid var(--ifm-color-primary);
+  background: var(--ifm-background-surface-color);
+  border-radius: 0 10px 10px 0;
+}
+`}</style>
+
+<div className="container" style={{ padding: 0 }}>
+  <div className="tl-hero">
+    <div className="tl-hero-eyebrow">PC HARDWARE / DATABASE</div>
+
+    <h1 className="tl-hero-title">Hardware Tier List</h1>
+
+    <p className="tl-hero-desc">
+      Hệ thống bảng xếp hạng và cơ sở dữ liệu phần cứng máy tính (PC).
+      Tra cứu, so sánh thông số kỹ thuật và đánh giá chất lượng linh kiện
+      trước khi quyết định lựa chọn cấu hình.
     </p>
 
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-      <span style={{
-        background: '#164e63',
-        color: '#a5f3fc',
-        padding: '7px 13px',
-        borderRadius: '8px',
-        fontSize: '13px',
-        fontWeight: 600
-      }}>Component Database</span>
-      <span style={{
-        background: '#164e63',
-        color: '#a5f3fc',
-        padding: '7px 13px',
-        borderRadius: '8px',
-        fontSize: '13px',
-        fontWeight: 600
-      }}>Community Ratings</span>
-      <span style={{
-        background: '#164e63',
-        color: '#a5f3fc',
-        padding: '7px 13px',
-        borderRadius: '8px',
-        fontSize: '13px',
-        fontWeight: 600
-      }}>PC Building</span>
+    <div className="tl-badge-group">
+      <span className="tl-badge">Component Database</span>
+      <span className="tl-badge">Lab & Community Ratings</span>
+      <span className="tl-badge">PC Building Guide</span>
     </div>
   </div>
 
-  <div style={{ marginBottom: '32px' }}>
-    <h2 style={{ marginBottom: '8px' }}>Danh mục Tier List</h2>
-    <p style={{ color: 'var(--ifm-color-emphasis-700)' }}>
-      Chọn danh mục linh kiện để xem bảng xếp hạng và thông tin chi tiết.
+  <div style={{ marginBottom: '24px' }}>
+    <h2 style={{ marginBottom: '8px' }}>Danh mục Bảng xếp hạng (Tier List)</h2>
+    <p style={{ color: 'var(--ifm-color-emphasis-700)', margin: 0 }}>
+      Chọn danh mục linh kiện bên dưới để tra cứu bảng phân hạng và ghi chú kỹ thuật chi tiết.
     </p>
   </div>
 
-  <div style={{
-    display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-    gap: '18px',
-    marginBottom: '40px'
-  }}>
+  <div className="tl-grid">
     <Link
-      to="/pc-hardware/tier-list/psu-tier-list"
-      style={{
-        textDecoration: 'none',
-        color: 'inherit',
-        display: 'block',
-        border: '1px solid var(--ifm-color-emphasis-300)',
-        borderRadius: '16px',
-        padding: '24px',
-        background: 'var(--ifm-card-background-color)',
-        transition: 'transform 0.2s, border-color 0.2s'
-      }}
+      to="/docs/PC-Hardware/tier-list/psu-tier-list"
+      className="tl-card tl-card-active"
     >
-      <div style={{ fontSize: '32px', marginBottom: '16px' }}>⚡</div>
-      <div style={{
-        fontSize: '12px',
-        color: '#0891b2',
-        fontWeight: 700,
-        letterSpacing: '1px',
-        marginBottom: '8px'
-      }}>
-        AVAILABLE
-      </div>
-      <h3 style={{ marginBottom: '8px' }}>PSU Tier List</h3>
-      <p style={{
-        color: 'var(--ifm-color-emphasis-700)',
-        fontSize: '14px',
-        lineHeight: 1.7,
-        marginBottom: '18px'
-      }}>
-        Cơ sở dữ liệu nguồn máy tính, phân loại theo Tier,
-        công suất, chuẩn ATX, nền tảng và thông tin kỹ thuật.
+      <div className="tl-card-icon">⚡</div>
+      <div className="tl-status tl-status-available">AVAILABLE • 1.421 MẪU</div>
+      <h3 className="tl-card-title">PSU Tier List (Nguồn PC)</h3>
+      <p className="tl-card-desc">
+        Cơ sở dữ liệu hơn 1.420 bộ nguồn máy tính, phân loại từ Tier A+ đến Tier F theo công suất, chuẩn ATX 3.x, nhà máy gia công (ODM) và ghi chú kỹ thuật Việt hóa.
       </p>
-      <div style={{
-        fontSize: '13px',
-        fontWeight: 700,
-        color: 'var(--ifm-color-primary)'
-      }}>
-        Khám phá bảng xếp hạng →
-      </div>
+      <span className="tl-card-cta">Khám phá bảng xếp hạng →</span>
     </Link>
 
-    <div style={{
-      border: '1px solid var(--ifm-color-emphasis-300)',
-      borderRadius: '16px',
-      padding: '24px',
-      opacity: 0.7
-    }}>
-      <div style={{ fontSize: '32px', marginBottom: '16px' }}>🎮</div>
-      <div style={{
-        fontSize: '12px',
-        color: 'var(--ifm-color-emphasis-600)',
-        fontWeight: 700,
-        letterSpacing: '1px',
-        marginBottom: '8px'
-      }}>
-        COMING SOON
-      </div>
-      <h3 style={{ marginBottom: '8px' }}>GPU Tier List</h3>
-      <p style={{
-        color: 'var(--ifm-color-emphasis-700)',
-        fontSize: '14px',
-        lineHeight: 1.7,
-        marginBottom: 0
-      }}>
-        Phân loại card đồ họa theo hiệu năng, phân khúc
-        và khả năng xử lý trong các tác vụ.
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">🎮</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">GPU Tier List (Card đồ họa)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        Phân loại và so sánh card đồ họa NVIDIA, AMD, Intel theo hiệu năng thực tế ở độ phân giải 1080p, 2K, 4K và tác vụ đồ họa / AI.
       </p>
     </div>
 
-    <div style={{
-      border: '1px solid var(--ifm-color-emphasis-300)',
-      borderRadius: '16px',
-      padding: '24px',
-      opacity: 0.7
-    }}>
-      <div style={{ fontSize: '32px', marginBottom: '16px' }}>🧠</div>
-      <div style={{
-        fontSize: '12px',
-        color: 'var(--ifm-color-emphasis-600)',
-        fontWeight: 700,
-        letterSpacing: '1px',
-        marginBottom: '8px'
-      }}>
-        COMING SOON
-      </div>
-      <h3 style={{ marginBottom: '8px' }}>CPU Tier List</h3>
-      <p style={{
-        color: 'var(--ifm-color-emphasis-700)',
-        fontSize: '14px',
-        lineHeight: 1.7,
-        marginBottom: 0
-      }}>
-        Tổng hợp bộ xử lý theo hiệu năng đơn nhân,
-        đa nhân và phân khúc sử dụng.
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">🧠</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">CPU Tier List (Vi xử lý)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        Tổng hợp và xếp hạng bộ vi xử lý Intel Core & AMD Ryzen theo hiệu năng đơn nhân, đa nhân, mức tiêu thụ điện và phân khúc sử dụng.
       </p>
     </div>
 
-    <div style={{
-      border: '1px solid var(--ifm-color-emphasis-300)',
-      borderRadius: '16px',
-      padding: '24px',
-      opacity: 0.7
-    }}>
-      <div style={{ fontSize: '32px', marginBottom: '16px' }}>💾</div>
-      <div style={{
-        fontSize: '12px',
-        color: 'var(--ifm-color-emphasis-600)',
-        fontWeight: 700,
-        letterSpacing: '1px',
-        marginBottom: '8px'
-      }}>
-        COMING SOON
-      </div>
-      <h3 style={{ marginBottom: '8px' }}>Storage Tier List</h3>
-      <p style={{
-        color: 'var(--ifm-color-emphasis-700)',
-        fontSize: '14px',
-        lineHeight: 1.7,
-        marginBottom: 0
-      }}>
-        Tổng hợp SSD và thiết bị lưu trữ theo hiệu năng,
-        độ bền và công nghệ.
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">💾</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">Storage Tier List (Ổ cứng SSD)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        Bảng phân hạng ổ cứng SSD NVMe PCIe 3.0 / 4.0 / 5.0 dựa trên loại chip nhớ NAND, bộ nhớ đệm DRAM Cache, tốc độ đọc/ghi và độ bền (TBW).
       </p>
     </div>
   </div>
 
-  <div style={{
-    border: '1px solid var(--ifm-color-emphasis-300)',
-    borderRadius: '16px',
-    padding: '24px',
-    marginBottom: '32px',
-    background: 'var(--ifm-background-surface-color)'
-  }}>
-    <h2 style={{ marginTop: 0 }}>Cách sử dụng Tier List</h2>
-    <div style={{
-      display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-      gap: '20px'
-    }}>
+  <div className="tl-steps-box">
+    <h2 style={{ marginTop: 0, marginBottom: '20px' }}>Cách sử dụng Tier List hiệu quả</h2>
+    <div className="tl-steps-grid">
       <div>
-        <div style={{ fontSize: '24px', marginBottom: '8px' }}>01</div>
-        **Chọn danh mục**
-
-        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)' }}>
-          Truy cập bảng xếp hạng của loại linh kiện cần tìm.
+        <div className="tl-step-num">01</div>
+        <strong>Chọn danh mục linh kiện</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Truy cập vào bảng xếp hạng của loại linh kiện máy tính bạn đang cần tra cứu.
         </p>
       </div>
       <div>
-        <div style={{ fontSize: '24px', marginBottom: '8px' }}>02</div>
-        **Tìm kiếm và lọc**
-
-        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)' }}>
-          Sử dụng bộ lọc để tìm model, thương hiệu và thông số.
+        <div className="tl-step-num">02</div>
+        <strong>Tìm kiếm và lọc thông số</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Sử dụng thanh tìm kiếm và bộ lọc theo hãng, mức Tier, công suất hoặc chuẩn kết nối để thu hẹp lựa chọn.
         </p>
       </div>
       <div>
-        <div style={{ fontSize: '24px', marginBottom: '8px' }}>03</div>
-        **Kiểm tra thông tin**
-
-        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)' }}>
-          Đọc ghi chú kỹ thuật và đối chiếu nguồn đánh giá trước khi mua.
+        <div className="tl-step-num">03</div>
+        <strong>Đọc kỹ ghi chú kỹ thuật</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Kiểm tra kỹ cột ghi chú về linh kiện nội thất, độ ồn quạt và mạch bảo vệ đối với đúng mã model trước khi mua.
         </p>
       </div>
     </div>
   </div>
 
-  <div style={{
-    padding: '18px 20px',
-    borderLeft: '4px solid var(--ifm-color-primary)',
-    background: 'var(--ifm-background-surface-color)',
-    borderRadius: '0 10px 10px 0'
-  }}>
-    <strong>Lưu ý về dữ liệu</strong>
+  <div className="tl-note-box">
+    <strong>Lưu ý quan trọng về dữ liệu</strong>
     <p style={{
       margin: '8px 0 0',
       fontSize: '14px',
       color: 'var(--ifm-color-emphasis-700)',
-      lineHeight: 1.7
+      lineHeight: 1.7,
+      textAlign: 'left'
     }}>
-      Tier List là tài liệu tham khảo. Thứ hạng có thể thay đổi
-      theo phiên bản dữ liệu, điều kiện thử nghiệm và đánh giá
-      của nguồn cung cấp. Hãy kiểm tra model cụ thể trước khi
-      quyết định mua linh kiện.
+      Các bảng Tier List là tài liệu tham khảo dựa trên dữ liệu đo kiểm tổng hợp. Thứ hạng có thể thay đổi theo từng phiên bản phần cứng (revision), khu vực phân phối (230V hoặc Full-range) và điều kiện thử nghiệm. Luôn đối chiếu chính xác tên mã (model) và năm sản xuất của linh kiện trước khi xuống tiền.
     </p>
   </div>
 </div>
