@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Chân đế -->
+  <path d="M34 108V114M94 108V114" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+  <!-- Vỏ Mid Tower -->
+  <rect x="24" y="14" width="80" height="94" rx="7" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Kính cường lực -->
+  <rect x="32" y="22" width="64" height="60" rx="4" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.2" stroke="currentColor" stroke-width="2.5" />
+  <!-- Tản nhiệt CPU bên trong -->
+  <circle cx="52" cy="40" r="8" fill="var(--pc-primary, #16A34A)" fill-opacity="0.35" stroke="currentColor" stroke-width="2" />
+  <circle cx="52" cy="40" r="2.5" fill="var(--pc-primary, #16A34A)" />
+  <!-- GPU bên trong -->
+  <rect x="40" y="60" width="38" height="10" rx="2" fill="var(--pc-primary, #16A34A)" stroke="currentColor" stroke-width="2" />
+  <!-- 3 Quạt mặt trước -->
+  <g stroke="var(--pc-primary, #16A34A)" stroke-width="2.5" stroke-linecap="round">
+    <line x1="88" y1="30" x2="88" y2="40" />
+    <line x1="88" y1="47" x2="88" y2="57" />
+    <line x1="88" y1="64" x2="88" y2="74" />
+  </g>
+  <!-- Khoang che nguồn PSU -->
+  <rect x="32" y="88" width="64" height="12" rx="2.5" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.5" stroke="currentColor" stroke-width="2.5" />
+</svg>

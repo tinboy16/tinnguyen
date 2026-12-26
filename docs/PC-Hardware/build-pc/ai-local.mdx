@@ -1,0 +1,127 @@
+---
+title: "AI PC & Local LLM – Xây dựng máy chạy AI tại chỗ"
+sidebar_label: "AI & Local LLM"
+description: "Hướng dẫn build PC chạy Local LLM, Ollama, inference, AI image generation và machine learning."
+slug: "/PC-Hardware/build-pc/ai-local"
+keywords:
+  - build pc
+  - pc hardware
+  - ai-&-local-llm
+---
+
+import Link from '@docusaurus/Link';
+
+<style>{`
+.build-hero{padding:36px 28px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#164e63);color:#fff;margin:18px 0 28px}
+.build-hero .eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#67e8f9}
+.build-hero h1{color:#fff!important;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.build-hero p{color:#dbeafe;max-width:760px;line-height:1.8;margin:0}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.build-card{border:1px solid var(--ifm-color-emphasis-300);background:var(--ifm-card-background-color);border-radius:13px;padding:18px}
+.build-card h3{margin:0 0 8px;font-size:17px}.build-card p{font-size:14px;line-height:1.7;margin:0;color:var(--ifm-color-emphasis-700)}
+.build-note{border-left:4px solid var(--ifm-color-primary);background:var(--ifm-background-surface-color);padding:14px 18px;border-radius:0 9px 9px 0;margin:20px 0;line-height:1.7}
+.build-table{overflow-x:auto;margin:16px 0 24px}.build-table table{display:table;min-width:560px;width:100%}
+.build-pill{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--ifm-color-emphasis-200);font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+@media(max-width:650px){.build-hero{padding:27px 19px}.build-grid{grid-template-columns:1fr}}
+`}
+</style>
+<div className="build-hero">
+<div className="eyebrow">PC HARDWARE / BUILD DATABASE</div>
+<h1>AI & LOCAL LLM</h1>
+<p>Máy chạy AI local cần được xây dựng theo mô hình, framework và workload cụ thể. VRAM GPU thường là giới hạn quan trọng với inference, nhưng RAM hệ thống, băng thông, lưu trữ, khả năng làm mát và nguồn điện cũng cần được tính đến.</p>
+</div>
+
+## Xác định workload AI
+
+<div className="build-table">
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Yếu tố ưu tiên</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local LLM inference</td>
+<td>VRAM, RAM, memory bandwidth</td>
+<td>Phụ thuộc số tham số, quantization, context length</td>
+</tr>
+<tr>
+<td>AI image generation</td>
+<td>GPU, VRAM, hỗ trợ framework</td>
+<td>Độ phân giải, batch size và model ảnh hưởng bộ nhớ</td>
+</tr>
+<tr>
+<td>Fine-tuning / training</td>
+<td>VRAM, GPU compute, RAM, storage</td>
+<td>Phụ thuộc kỹ thuật huấn luyện và kích thước model</td>
+</tr>
+<tr>
+<td>AI development</td>
+<td>CPU, RAM, GPU, SSD</td>
+<td>Docker, dataset, môi trường và nhiều dịch vụ đồng thời</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## VRAM là tài nguyên cần tính trước
+
+Dung lượng VRAM cần thiết không thể xác định chỉ bằng tên model. Nó phụ thuộc vào:
+
+- Số lượng tham số và định dạng trọng số.
+- Mức quantization (ví dụ 4-bit, 8-bit hoặc định dạng khác).
+- Context length và KV cache.
+- Batch size, concurrency và framework inference.
+- Phần bộ nhớ dành cho runtime, CUDA và các tác vụ khác.
+
+<div className="build-note">
+<strong>Không nên áp dụng công thức cứng:</strong> Một model có thể chạy được ở cấu hình này nhưng không đủ bộ nhớ khi tăng context, batch hoặc số phiên truy cập đồng thời. Hãy kiểm tra yêu cầu thực tế của model và phần mềm dự định sử dụng.
+</div>
+
+## Chọn phần cứng cho AI PC
+
+<div className="build-grid">
+<div className="build-card">
+<h3>🧠 GPU & VRAM</h3>
+<p>Kiểm tra dung lượng VRAM, kiến trúc, khả năng hỗ trợ framework, driver và hiệu năng tensor/compute.</p>
+</div>
+<div className="build-card">
+<h3>💾 RAM hệ thống</h3>
+<p>Đủ cho OS, container, dataset, model offload và các dịch vụ chạy đồng thời. Kiểm tra khả năng nâng cấp của mainboard.</p>
+</div>
+<div className="build-card">
+<h3>⚡ PSU</h3>
+<p>Tính tải CPU/GPU, transient power, đầu cấp nguồn và khả năng vận hành liên tục. Tham khảo PSU Tier List.</p>
+</div>
+<div className="build-card">
+<h3>🌬️ Case & Cooling</h3>
+<p>Ưu tiên airflow, khoảng cách giữa các GPU, nhiệt độ khi tải dài và không gian đi dây.</p>
+</div>
+</div>
+
+## Một GPU hay nhiều GPU?
+
+- **Một GPU:** Dễ triển khai, ít yêu cầu về mainboard, nguồn và làm mát; phù hợp nhiều nhu cầu cá nhân.
+- **Nhiều GPU:** Cần kiểm tra số khe PCIe, lane, khoảng cách vật lý, nguồn điện, airflow và khả năng hỗ trợ của framework.
+- **Không cộng VRAM một cách mặc định:** Nhiều GPU không tự động biến thành một vùng VRAM duy nhất. Việc phân chia model phụ thuộc phần mềm và phương pháp parallelism.
+
+## Checklist trước khi build AI
+
+- [ ] Chốt model, framework và workload trước khi mua GPU.
+- [ ] Ước lượng VRAM cho weights, KV cache và runtime.
+- [ ] Kiểm tra hỗ trợ CUDA/ROCm và driver của phần mềm.
+- [ ] Chọn CPU/mainboard có đủ lane và khe cắm cho phương án GPU.
+- [ ] Kiểm tra RAM, SSD và dung lượng dataset/model.
+- [ ] Tính công suất PSU, đầu cấp nguồn và tải liên tục.
+- [ ] Đảm bảo airflow và khoảng cách giữa các card.
+- [ ] Kiểm tra nhiệt độ, độ ổn định và mức tiêu thụ điện khi chạy dài.
+
+## Tham khảo thêm
+
+- [GPU Tier List](/docs/PC-Hardware/tier-list/gpu-tier-list)
+- [PSU Tier List](/docs/PC-Hardware/tier-list/psu-tier-list)
+- [Thư viện Build PC](/docs/PC-Hardware/build-pc)
+

@@ -1,0 +1,112 @@
+---
+title: "Workstation PC – Cấu hình máy trạm chuyên nghiệp"
+sidebar_label: "Workstation"
+description: "Xây dựng PC Workstation cho dựng phim, render 3D, CAD, thiết kế, lập trình và xử lý dữ liệu."
+slug: "/PC-Hardware/build-pc/workstation"
+keywords:
+  - build pc
+  - pc hardware
+  - workstation
+---
+
+import Link from '@docusaurus/Link';
+
+<style>{`
+.build-hero{padding:36px 28px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#164e63);color:#fff;margin:18px 0 28px}
+.build-hero .eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#67e8f9}
+.build-hero h1{color:#fff!important;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.build-hero p{color:#dbeafe;max-width:760px;line-height:1.8;margin:0}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.build-card{border:1px solid var(--ifm-color-emphasis-300);background:var(--ifm-card-background-color);border-radius:13px;padding:18px}
+.build-card h3{margin:0 0 8px;font-size:17px}.build-card p{font-size:14px;line-height:1.7;margin:0;color:var(--ifm-color-emphasis-700)}
+.build-note{border-left:4px solid var(--ifm-color-primary);background:var(--ifm-background-surface-color);padding:14px 18px;border-radius:0 9px 9px 0;margin:20px 0;line-height:1.7}
+.build-table{overflow-x:auto;margin:16px 0 24px}.build-table table{display:table;min-width:560px;width:100%}
+.build-pill{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--ifm-color-emphasis-200);font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+@media(max-width:650px){.build-hero{padding:27px 19px}.build-grid{grid-template-columns:1fr}}
+`}
+</style>
+<div className="build-hero">
+<div className="eyebrow">PC HARDWARE / BUILD DATABASE</div>
+<h1>WORKSTATION PC</h1>
+<p>Workstation cần được thiết kế theo phần mềm và quy trình công việc thực tế. CPU nhiều nhân, dung lượng RAM, GPU, VRAM, lưu trữ và độ ổn định đều có thể trở thành yếu tố quyết định.</p>
+</div>
+
+## Chọn cấu hình theo workload
+
+<div className="build-table">
+<table>
+<thead>
+<tr>
+<th>Công việc</th>
+<th>Thành phần ưu tiên</th>
+<th>Cần kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dựng phim / hậu kỳ</td>
+<td>CPU, GPU, RAM, SSD</td>
+<td>Codec, timeline, hiệu ứng, dung lượng project</td>
+</tr>
+<tr>
+<td>Render 3D</td>
+<td>CPU hoặc GPU tùy renderer</td>
+<td>Renderer hỗ trợ GPU nào, VRAM cần thiết</td>
+</tr>
+<tr>
+<td>CAD / kỹ thuật</td>
+<td>CPU, RAM, GPU tương thích</td>
+<td>Phần mềm, driver và chứng nhận nếu cần</td>
+</tr>
+<tr>
+<td>Lập trình / compile</td>
+<td>CPU đa nhân, RAM, SSD</td>
+<td>Thời gian build, container, VM đang chạy</td>
+</tr>
+<tr>
+<td>Ảnh / thiết kế 2D</td>
+<td>CPU, RAM, màn hình</td>
+<td>Độ phân giải, màu sắc, file lớn</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## Phân tích từng linh kiện
+
+- **CPU:** Chọn theo khả năng tận dụng đa nhân của ứng dụng. Một số phần mềm vẫn phụ thuộc mạnh vào hiệu năng đơn nhân.
+- **GPU:** Kiểm tra renderer hoặc ứng dụng có hỗ trợ CUDA, OptiX, HIP hay API tương ứng hay không. Không chọn GPU chỉ dựa trên tên dòng sản phẩm.
+- **VRAM:** Ước lượng theo kích thước scene, texture, video và batch công việc. Thiếu VRAM có thể khiến workload không chạy được hoặc phải giảm thiết lập.
+- **RAM:** Ưu tiên dung lượng đủ cho project và ứng dụng đồng thời. Với workload quan trọng, cân nhắc kit, QVL và kiểm tra độ ổn định.
+- **Storage:** Có thể tách ổ hệ điều hành, project/scratch và archive để quản lý dung lượng và luồng công việc.
+- **PSU & Cooling:** Chọn nguồn có chất lượng phù hợp tải dài hạn; đảm bảo tản nhiệt cho CPU/GPU khi render liên tục.
+
+## Cách phân bổ ngân sách
+
+1. Xác định phần mềm chính và benchmark workload tương ứng.
+2. Tìm thành phần ảnh hưởng trực tiếp nhất đến thời gian hoàn thành công việc.
+3. Dành ngân sách cho dung lượng RAM/VRAM cần thiết trước khi nâng cấp các thành phần ít tác động.
+4. Chọn nền tảng có đủ khe PCIe, M.2, cổng kết nối và khả năng mở rộng.
+5. Tính cả màn hình, thiết bị lưu trữ sao lưu và bản quyền phần mềm nếu thuộc phạm vi đầu tư.
+
+## Checklist Workstation
+
+- [ ] Kiểm tra yêu cầu hệ thống và danh sách phần cứng hỗ trợ của phần mềm.
+- [ ] Dung lượng RAM đủ cho project lớn nhất dự kiến.
+- [ ] VRAM đáp ứng scene, model hoặc timeline thực tế.
+- [ ] Có đủ khe lưu trữ và cổng kết nối cần thiết.
+- [ ] Case hỗ trợ GPU, radiator và số lượng ổ đĩa.
+- [ ] PSU có đầu cấp nguồn phù hợp và dư địa hợp lý.
+- [ ] Chạy thử workload dài, theo dõi nhiệt độ và lỗi hệ thống.
+- [ ] Có phương án backup dữ liệu.
+
+<div className="build-note">
+<strong>Nguyên tắc:</strong> Workstation tốt là máy hoàn thành workload ổn định và tiết kiệm thời gian. Cấu hình đắt hơn không đồng nghĩa nhanh hơn trong mọi phần mềm.
+</div>
+
+## Tham khảo thêm
+
+- [GPU Tier List](/docs/PC-Hardware/tier-list/gpu-tier-list)
+- [PSU Tier List](/docs/PC-Hardware/tier-list/psu-tier-list)
+- [Thư viện Build PC](/docs/PC-Hardware/build-pc)
+

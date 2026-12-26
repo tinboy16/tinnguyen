@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Ngàm I/O -->
+  <path d="M12 28H18V98H12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Chân PCIe -->
+  <path d="M30 88V96H74V88" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.45" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <line x1="42" y1="96" x2="42" y2="89" stroke="currentColor" stroke-width="2.5" />
+  <!-- Khung vỏ GPU -->
+  <rect x="18" y="38" width="98" height="50" rx="6" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Dải tản nhiệt trên -->
+  <rect x="28" y="38" width="78" height="6" fill="var(--pc-primary, #16A34A)" fill-opacity="0.4" />
+  <!-- 3 Quạt làm mát -->
+  <circle cx="38" cy="64" r="11.5" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.45" stroke="currentColor" stroke-width="2.5" />
+  <circle cx="38" cy="64" r="3.5" fill="var(--pc-primary, #16A34A)" />
+  <path d="M38 53V60M47 69L41 66M29 69L35 66" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7" />
+
+  <circle cx="67" cy="64" r="11.5" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.45" stroke="currentColor" stroke-width="2.5" />
+  <circle cx="67" cy="64" r="3.5" fill="var(--pc-primary, #16A34A)" />
+  <path d="M67 53V60M76 69L70 66M58 69L64 66" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7" />
+
+  <circle cx="96" cy="64" r="11.5" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.45" stroke="currentColor" stroke-width="2.5" />
+  <circle cx="96" cy="64" r="3.5" fill="var(--pc-primary, #16A34A)" />
+  <path d="M96 53V60M105 69L99 66M87 69L93 66" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7" />
+</svg>

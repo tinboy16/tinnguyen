@@ -1,0 +1,123 @@
+---
+title: "High-End PC Build – Cấu hình PC cao cấp"
+sidebar_label: "High-End Build"
+description: "Nguyên tắc xây dựng PC cao cấp cho Gaming 4K, sáng tạo nội dung và workload nặng."
+slug: "/PC-Hardware/build-pc/high-end"
+keywords:
+  - build pc
+  - pc hardware
+  - high-end-build
+---
+
+import Link from '@docusaurus/Link';
+
+<style>{`
+.build-hero{padding:36px 28px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#164e63);color:#fff;margin:18px 0 28px}
+.build-hero .eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#67e8f9}
+.build-hero h1{color:#fff!important;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.build-hero p{color:#dbeafe;max-width:760px;line-height:1.8;margin:0}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.build-card{border:1px solid var(--ifm-color-emphasis-300);background:var(--ifm-card-background-color);border-radius:13px;padding:18px}
+.build-card h3{margin:0 0 8px;font-size:17px}.build-card p{font-size:14px;line-height:1.7;margin:0;color:var(--ifm-color-emphasis-700)}
+.build-note{border-left:4px solid var(--ifm-color-primary);background:var(--ifm-background-surface-color);padding:14px 18px;border-radius:0 9px 9px 0;margin:20px 0;line-height:1.7}
+.build-table{overflow-x:auto;margin:16px 0 24px}.build-table table{display:table;min-width:560px;width:100%}
+.build-pill{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--ifm-color-emphasis-200);font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+@media(max-width:650px){.build-hero{padding:27px 19px}.build-grid{grid-template-columns:1fr}}
+`}
+</style>
+<div className="build-hero">
+<div className="eyebrow">PC HARDWARE / BUILD DATABASE</div>
+<h1>HIGH-END PC BUILD</h1>
+<p>Cấu hình cao cấp cần hướng đến hiệu năng thực tế, khả năng duy trì tải dài và chất lượng linh kiện đồng bộ. Không nên chọn mọi thành phần ở phân khúc cao nhất nếu workload không tận dụng được.</p>
+</div>
+
+## Khi nào cần High-End?
+
+- Chơi game độ phân giải cao, thiết lập đồ họa nặng hoặc màn hình refresh rate cao.
+- Dựng phim, render, xử lý project lớn và cần rút ngắn thời gian hoàn thành.
+- Chạy nhiều ứng dụng chuyên môn đồng thời.
+- Cần nhiều dung lượng RAM, VRAM hoặc khả năng mở rộng lưu trữ.
+
+## Những hạng mục cần đầu tư
+
+<div className="build-grid">
+<div className="build-card">
+<h3>🚀 CPU</h3>
+<p>Chọn theo workload; cân nhắc hiệu năng đơn nhân, đa nhân, giới hạn điện và khả năng tản nhiệt.</p>
+</div>
+<div className="build-card">
+<h3>🎮 GPU</h3>
+<p>Đánh giá hiệu năng thực tế, VRAM, tính năng phần mềm và mức tiêu thụ điện.</p>
+</div>
+<div className="build-card">
+<h3>🧩 Mainboard</h3>
+<p>Chú ý VRM, BIOS, lane PCIe, số khe M.2, USB và kết nối mạng.</p>
+</div>
+<div className="build-card">
+<h3>⚡ PSU</h3>
+<p>Chọn nguồn chất lượng, chuẩn kết nối phù hợp, đủ công suất và dư địa cho tải đột biến.</p>
+</div>
+</div>
+
+## Tản nhiệt và thiết kế hệ thống
+
+- Xem xét mức tiêu thụ điện thực tế thay vì chỉ dựa vào TDP công bố.
+- Đảm bảo radiator, heatsink và quạt tương thích với case.
+- Bố trí luồng khí có đường hút và xả rõ ràng.
+- Kiểm tra nhiệt độ CPU, GPU, VRM và SSD trong workload dài.
+- Cân nhắc độ ồn khi chọn quạt và chế độ vận hành.
+
+## Kiểm tra tương thích nâng cao
+
+<div className="build-table">
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>Chiều dài, độ dày, chiều cao và đầu cấp nguồn</td>
+</tr>
+<tr>
+<td>CPU cooler</td>
+<td>Socket, chiều cao, RAM clearance, radiator clearance</td>
+</tr>
+<tr>
+<td>Mainboard</td>
+<td>Form factor, lane sharing, BIOS và khe mở rộng</td>
+</tr>
+<tr>
+<td>PSU</td>
+<td>Công suất, chuẩn ATX, cáp và đầu nối GPU</td>
+</tr>
+<tr>
+<td>Case</td>
+<td>Hỗ trợ mainboard, GPU, PSU, radiator và ổ đĩa</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## Checklist High-End
+
+- [ ] Có benchmark workload chứng minh nhu cầu phần cứng cao cấp.
+- [ ] PSU được chọn theo tải toàn hệ thống và hướng dẫn nhà sản xuất GPU.
+- [ ] Mainboard có đủ lane và kết nối cho thiết bị dự kiến.
+- [ ] Case hỗ trợ toàn bộ linh kiện và có airflow phù hợp.
+- [ ] Nhiệt độ, độ ồn và điện năng được kiểm tra dưới tải dài.
+- [ ] BIOS, firmware và driver được cập nhật ổn định.
+
+<div className="build-note">
+<strong>Ghi nhớ:</strong> High-End không đồng nghĩa với việc mua linh kiện đắt nhất. Hãy đầu tư vào những thành phần tạo ra khác biệt đo được trong workload của bạn.
+</div>
+
+## Tham khảo thêm
+
+- [GPU Tier List](/docs/PC-Hardware/tier-list/gpu-tier-list)
+- [PSU Tier List](/docs/PC-Hardware/tier-list/psu-tier-list)
+- [Thư viện Build PC](/docs/PC-Hardware/build-pc)
+

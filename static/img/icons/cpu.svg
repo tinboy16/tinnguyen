@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Chân tiếp xúc 4 cạnh -->
+  <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.75">
+    <path d="M40 16V26M52 16V26M64 16V26M76 16V26M88 16V26" />
+    <path d="M40 102V112M52 102V112M64 102V112M76 102V112M88 102V112" />
+    <path d="M16 40H26M16 52H26M16 64H26M16 76H26M16 88H26" />
+    <path d="M102 40H112M102 52H112M102 64H112M102 76H112M102 88H112" />
+  </g>
+  <!-- Đế PCB -->
+  <rect x="26" y="26" width="76" height="76" rx="7" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.32" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Khung tản nhiệt IHS vát góc -->
+  <path d="M42 36H86L92 42V86L86 92H42L36 86V42L42 36Z" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.45" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Lõi Silicon trung tâm -->
+  <rect x="50" y="50" width="28" height="28" rx="4" fill="var(--pc-primary, #16A34A)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <rect x="58" y="58" width="12" height="12" rx="1.5" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.65" />
+  <!-- Dấu định vị Pin-1 -->
+  <path d="M33 95H41L33 87V95Z" fill="var(--pc-primary, #16A34A)" />
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Bảng mạch PCB ATX -->
+  <rect x="20" y="14" width="88" height="100" rx="7" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.28" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Cụm cổng I/O -->
+  <rect x="20" y="24" width="10" height="32" rx="2" fill="var(--pc-primary, #16A34A)" fill-opacity="0.3" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Đường mạch PCB -->
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.6">
+    <path d="M52 60V76" />
+    <path d="M62 60V69H88V78" />
+    <path d="M68 44H76" />
+  </g>
+  <!-- Socket CPU -->
+  <rect x="38" y="28" width="30" height="30" rx="4" fill="var(--pc-primary, #16A34A)" fill-opacity="0.25" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <rect x="46" y="36" width="14" height="14" rx="2" fill="var(--pc-primary, #16A34A)" />
+  <!-- 3 Khe RAM -->
+  <g fill="var(--pc-primary, #16A34A)" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <rect x="76" y="26" width="5" height="36" rx="1.5" />
+    <rect x="85" y="26" width="5" height="36" rx="1.5" />
+    <rect x="94" y="26" width="5" height="36" rx="1.5" />
+  </g>
+  <!-- Khe PCIe x16 & x4 -->
+  <rect x="30" y="78" width="44" height="8" rx="2" fill="var(--pc-primary, #16A34A)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <rect x="30" y="94" width="34" height="6" rx="2" fill="var(--pc-secondary, #86EFAC)" fill-opacity="0.6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+  <!-- Tản nhiệt Chipset -->
+  <rect x="82" y="78" width="18" height="22" rx="3" fill="var(--pc-primary, #16A34A)" fill-opacity="0.35" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+</svg>
