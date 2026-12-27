@@ -1,0 +1,142 @@
+---
+title: Hướng dẫn lắp ráp và tối ưu PC
+description: Hướng dẫn lựa chọn, lắp ráp, cài đặt và tối ưu máy tính.
+---
+
+# Hướng dẫn lắp ráp và tối ưu PC
+
+Tài liệu hướng dẫn xây dựng một bộ PC hoàn chỉnh từ khâu lựa chọn linh kiện đến cài đặt và tối ưu hệ thống.
+
+## 1. Lập cấu hình trước khi mua
+
+Trước khi mua linh kiện, hãy xác định:
+
+- Nhu cầu sử dụng: văn phòng, gaming, đồ họa, lập trình hoặc workstation.
+- Ngân sách tổng thể.
+- Độ phân giải màn hình.
+- Phần mềm và trò chơi thường sử dụng.
+- Khả năng nâng cấp trong tương lai.
+
+Bạn có thể sử dụng [PC Builder](./build-pc) để xây dựng cấu hình và kiểm tra tương thích.
+
+## 2. Kiểm tra tương thích linh kiện
+
+Trước khi mua, cần kiểm tra:
+
+| Thành phần | Điều kiện |
+|---|---|
+| CPU và Mainboard | Cùng socket, BIOS hỗ trợ CPU |
+| RAM và Mainboard | Cùng chuẩn DDR4 hoặc DDR5 |
+| GPU và Case | Đủ không gian chiều dài và độ dày |
+| CPU Cooler và Case | Đủ chiều cao hoặc vị trí radiator |
+| PSU và hệ thống | Đủ công suất và đầu cấp nguồn |
+| SSD và Mainboard | Đúng chuẩn kết nối và khe hỗ trợ |
+
+Không chỉ dựa vào socket hoặc tên sản phẩm; cần kiểm tra danh sách CPU hỗ trợ, BIOS và thông số thực tế của từng linh kiện.
+
+## 3. Chuẩn bị trước khi lắp ráp
+
+- Tua vít phù hợp.
+- Bề mặt làm việc sạch và khô.
+- Dây rút quản lý cáp.
+- Keo tản nhiệt nếu cần.
+- Hướng dẫn sử dụng của mainboard và case.
+
+Ngắt nguồn điện và tránh thao tác trên bề mặt dễ tích điện tĩnh.
+
+## 4. Các bước lắp ráp
+
+### Bước 1: Lắp CPU
+
+- Mở khóa socket.
+- Căn đúng dấu định vị trên CPU.
+- Đặt CPU nhẹ nhàng vào socket.
+- Khóa socket theo hướng dẫn của nhà sản xuất.
+
+Không ép CPU vào socket.
+
+### Bước 2: Lắp RAM và SSD
+
+- Lắp RAM vào đúng khe được khuyến nghị trong sách hướng dẫn mainboard.
+- Lắp SSD M.2 đúng vị trí.
+- Cố định SSD bằng chốt hoặc vít phù hợp.
+
+### Bước 3: Lắp tản nhiệt
+
+- Lắp ngàm đúng socket.
+- Sử dụng lượng keo tản nhiệt phù hợp nếu tản không có sẵn keo.
+- Siết vít đều tay.
+- Kết nối dây quạt vào đầu CPU_FAN hoặc đầu cắm tương ứng.
+
+### Bước 4: Lắp mainboard vào case
+
+- Kiểm tra chân đế standoff.
+- Đặt mainboard đúng vị trí.
+- Cố định bằng vít.
+- Kết nối các dây mặt trước theo sơ đồ mainboard.
+
+### Bước 5: Lắp PSU và GPU
+
+- Cố định PSU.
+- Kết nối nguồn mainboard 24-pin và CPU EPS.
+- Lắp GPU vào khe PCIe phù hợp.
+- Kết nối dây nguồn GPU theo đúng yêu cầu của card.
+
+### Bước 6: Kiểm tra trước khi bật máy
+
+Kiểm tra lại:
+
+- Dây nguồn đã cắm chắc chắn.
+- Quạt không bị vướng dây.
+- Tản nhiệt đã cố định.
+- GPU đã được khóa vào khe PCIe.
+- Không còn ốc hoặc vật lạ bên trong case.
+
+## 5. Cài đặt BIOS
+
+Sau khi bật máy thành công:
+
+- Kiểm tra CPU và dung lượng RAM.
+- Kiểm tra ổ lưu trữ.
+- Cập nhật BIOS khi thực sự cần thiết và đúng phiên bản.
+- Bật XMP hoặc EXPO nếu RAM và hệ thống hỗ trợ.
+- Kiểm tra thứ tự khởi động.
+
+Không thay đổi điện áp hoặc thiết lập ép xung nếu chưa hiểu rõ ảnh hưởng.
+
+## 6. Cài đặt hệ điều hành và driver
+
+Sau khi cài hệ điều hành:
+
+1. Cài driver chipset.
+2. Cài driver GPU.
+3. Cài driver mạng và âm thanh nếu cần.
+4. Cập nhật hệ điều hành.
+5. Kiểm tra Device Manager hoặc công cụ tương ứng.
+
+## 7. Kiểm tra nhiệt độ và độ ổn định
+
+Sử dụng các công cụ theo dõi để kiểm tra:
+
+- Nhiệt độ CPU.
+- Nhiệt độ GPU.
+- Xung nhịp.
+- Công suất tiêu thụ.
+- Tốc độ quạt.
+- Độ ổn định khi tải nặng.
+
+Nhiệt độ phù hợp phụ thuộc vào model, giới hạn của nhà sản xuất, môi trường và mức tải.
+
+## 8. Tối ưu luồng gió
+
+- Bố trí quạt hút và quạt xả hợp lý.
+- Tránh để dây cáp chắn luồng gió.
+- Vệ sinh bộ lọc bụi định kỳ.
+- Theo dõi nhiệt độ khi chơi game hoặc render.
+
+## Tài liệu liên quan
+
+- [Kiến thức linh kiện PC](./linh-kien)
+- [Chẩn đoán và khắc phục sự cố](./troubleshooting)
+- [GPU Tier List](./tier-list/gpu-tier-list)
+- [PSU Tier List](./tier-list/psu-tier-list)

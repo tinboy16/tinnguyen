@@ -1,0 +1,170 @@
+---
+title: Troubleshooting – Khắc phục lỗi PC
+description: Hướng dẫn nhận diện, kiểm tra và khắc phục các lỗi phần cứng máy tính thường gặp.
+---
+
+# Troubleshooting – Khắc phục lỗi PC
+
+Tài liệu tổng hợp các sự cố phần cứng thường gặp, nguyên nhân có thể xảy ra và cách kiểm tra từng bước.
+
+## 1. Máy tính không lên nguồn
+
+**Dấu hiệu:**
+
+- Nhấn nút nguồn nhưng máy không phản hồi.
+- Quạt không quay.
+- Đèn mainboard không sáng.
+
+**Kiểm tra:**
+
+1. Kiểm tra ổ cắm điện và dây nguồn.
+2. Kiểm tra công tắc PSU.
+3. Kiểm tra dây nguồn 24-pin mainboard.
+4. Kiểm tra dây CPU EPS.
+5. Kiểm tra dây Power SW trên mainboard.
+6. Kiểm tra PSU và mainboard nếu vẫn không hoạt động.
+
+## 2. Máy bật nhưng không lên hình
+
+**Dấu hiệu:**
+
+- Quạt quay nhưng màn hình không hiển thị.
+- Màn hình báo No Signal.
+- Mainboard báo đèn VGA, DRAM hoặc CPU.
+
+**Kiểm tra:**
+
+1. Kiểm tra màn hình và dây tín hiệu.
+2. Chọn đúng nguồn vào trên màn hình.
+3. Kiểm tra GPU đã cắm chắc chưa.
+4. Kiểm tra dây nguồn GPU.
+5. Thử RAM từng thanh và đúng khe.
+6. Kiểm tra đèn báo lỗi hoặc mã POST trên mainboard.
+
+Nếu CPU không có iGPU, cổng hình ảnh trên mainboard thường không xuất được tín hiệu.
+
+## 3. Máy khởi động liên tục
+
+**Nguyên nhân có thể:**
+
+- RAM không ổn định.
+- BIOS không tương thích.
+- Nguồn điện không ổn định.
+- CPU quá nhiệt.
+- Lỗi thiết lập BIOS.
+
+**Hướng xử lý:**
+
+- Tắt XMP/EXPO để kiểm tra.
+- Thử RAM từng thanh.
+- Kiểm tra kết nối nguồn.
+- Kiểm tra tản nhiệt CPU.
+- Khôi phục thiết lập BIOS mặc định khi cần thiết.
+
+## 4. CPU quá nóng
+
+**Nguyên nhân có thể:**
+
+- Tản nhiệt lắp không đúng.
+- Keo tản nhiệt không tiếp xúc tốt.
+- Quạt hoặc bơm tản nhiệt không hoạt động.
+- Luồng gió trong case kém.
+- Nhiệt độ môi trường cao.
+
+**Hướng xử lý:**
+
+1. Kiểm tra tốc độ quạt.
+2. Kiểm tra dây CPU_FAN hoặc AIO_PUMP.
+3. Kiểm tra bề mặt tiếp xúc tản nhiệt.
+4. Vệ sinh bụi.
+5. Kiểm tra luồng gió trong case.
+
+## 5. GPU bị lỗi hoặc mất tín hiệu
+
+**Dấu hiệu:**
+
+- Màn hình đen khi chơi game.
+- Driver GPU bị reset.
+- Game bị crash.
+- Hiệu năng giảm bất thường.
+
+**Hướng xử lý:**
+
+- Kiểm tra dây nguồn GPU.
+- Kiểm tra nhiệt độ GPU.
+- Cập nhật hoặc cài lại driver phù hợp.
+- Kiểm tra PSU.
+- Kiểm tra card trên hệ thống khác nếu có điều kiện.
+
+## 6. RAM không nhận đủ dung lượng
+
+**Nguyên nhân có thể:**
+
+- RAM chưa được cắm hết.
+- Khe RAM bị lỗi.
+- RAM không tương thích.
+- BIOS chưa hỗ trợ cấu hình đang sử dụng.
+
+**Hướng xử lý:**
+
+1. Tắt máy và ngắt nguồn.
+2. Tháo và lắp lại RAM.
+3. Thử từng thanh.
+4. Thử các khe RAM theo hướng dẫn mainboard.
+5. Kiểm tra dung lượng trong BIOS.
+
+## 7. SSD không được nhận diện
+
+**Kiểm tra:**
+
+- SSD đã được lắp đúng vị trí.
+- Khe M.2 có hỗ trợ loại SSD đang dùng.
+- Dây SATA và nguồn SATA nếu là SSD SATA.
+- Thiết lập lưu trữ trong BIOS.
+- SSD có xuất hiện trong Disk Management hay không.
+
+Không khởi tạo hoặc format ổ nếu dữ liệu trong đó còn cần giữ.
+
+## 8. Máy bị treo hoặc màn hình xanh
+
+**Nguyên nhân có thể:**
+
+- Driver lỗi.
+- RAM không ổn định.
+- Nhiệt độ quá cao.
+- Ổ lưu trữ gặp sự cố.
+- Lỗi hệ điều hành.
+
+**Hướng xử lý:**
+
+- Ghi lại mã lỗi.
+- Kiểm tra lịch sử lỗi hệ thống.
+- Kiểm tra RAM.
+- Kiểm tra tình trạng SSD.
+- Cập nhật hoặc khôi phục driver gần đây.
+
+## 9. Checklist kiểm tra nhanh
+
+| Hiện tượng | Thành phần cần kiểm tra |
+|---|---|
+| Không lên nguồn | PSU, dây nguồn, mainboard |
+| Không lên hình | GPU, RAM, màn hình |
+| Tự khởi động lại | RAM, PSU, nhiệt độ |
+| CPU nóng | Tản nhiệt, keo, quạt |
+| GPU crash | Driver, GPU, PSU |
+| Không nhận SSD | SSD, khe M.2, SATA |
+| Màn hình xanh | RAM, driver, SSD |
+
+## Lưu ý an toàn
+
+- Luôn ngắt nguồn trước khi tháo lắp linh kiện.
+- Không tự mở PSU để sửa chữa.
+- Không tháo linh kiện khi máy đang hoạt động.
+- Nếu có mùi khét, tia lửa hoặc dấu hiệu chập điện, hãy ngắt nguồn và dừng kiểm tra.
+- Sao lưu dữ liệu trước khi thực hiện các thao tác có nguy cơ ảnh hưởng đến ổ lưu trữ.
+
+## Tài liệu liên quan
+
+- [Kiến thức linh kiện PC](./linh-kien)
+- [Hướng dẫn lắp ráp và tối ưu PC](./huong-dan)
+- [PC Builder](./build-pc)
