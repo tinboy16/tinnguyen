@@ -1,0 +1,112 @@
+---
+title: "Workstation PC – Professional Workstation Configurations"
+sidebar_label: "Workstation"
+description: "Building a Workstation PC for video editing, 3D rendering, CAD, design, programming and data processing."
+slug: "/PC-Hardware/build-pc/workstation"
+keywords:
+  - build pc
+  - pc hardware
+  - workstation
+---
+import Link from '@docusaurus/Link';
+
+<style>{`
+.build-hero{padding:36px 28px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#164e63);color:#fff;margin:18px 0 28px}
+.build-hero .eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#67e8f9}
+.build-hero h1{color:#fff!important;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.build-hero p{color:#dbeafe;max-width:760px;line-height:1.8;margin:0}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.build-card{border:1px solid var(--ifm-color-emphasis-300);background:var(--ifm-card-background-color);border-radius:13px;padding:18px}
+.build-card h3{margin:0 0 8px;font-size:17px}.build-card p{font-size:14px;line-height:1.7;margin:0;color:var(--ifm-color-emphasis-700)}
+.build-note{border-left:4px solid var(--ifm-color-primary);background:var(--ifm-background-surface-color);padding:14px 18px;border-radius:0 9px 9px 0;margin:20px 0;line-height:1.7}
+.build-table{overflow-x:auto;margin:16px 0 24px}.build-table table{display:table;min-width:560px;width:100%}
+.build-pill{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--ifm-color-emphasis-200);font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+@media(max-width:650px){.build-hero{padding:27px 19px}.build-grid{grid-template-columns:1fr}}
+`}
+</style>
+
+<div className="build-hero">
+<div className="eyebrow">PC HARDWARE / BUILD DATABASE</div>
+<h1>WORKSTATION PC</h1>
+<p>A workstation needs to be designed around your actual software and workflow. Many-core CPUs, RAM capacity, GPU, VRAM, storage and stability can all become decisive factors.</p>
+</div>
+
+## Choosing a configuration by workload
+
+<div className="build-table">
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Priority components</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video editing / post-production</td>
+<td>CPU, GPU, RAM, SSD</td>
+<td>Codecs, timeline, effects, project size</td>
+</tr>
+<tr>
+<td>3D rendering</td>
+<td>CPU or GPU depending on the renderer</td>
+<td>Which GPUs the renderer supports, required VRAM</td>
+</tr>
+<tr>
+<td>CAD / engineering</td>
+<td>CPU, RAM, a compatible GPU</td>
+<td>Software, drivers and certification if required</td>
+</tr>
+<tr>
+<td>Programming / compiling</td>
+<td>Many-core CPU, RAM, SSD</td>
+<td>Build times, containers, running VMs</td>
+</tr>
+<tr>
+<td>Photos / 2D design</td>
+<td>CPU, RAM, monitor</td>
+<td>Resolution, color accuracy, large files</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## Component-by-component analysis
+
+- **CPU:** Choose based on how well the application uses multiple cores. Some software still depends heavily on single-core performance.
+- **GPU:** Check whether the renderer or application supports CUDA, OptiX, HIP or the corresponding API. Do not choose a GPU based only on the product line name.
+- **VRAM:** Estimate based on scene size, textures, video and batch jobs. Not enough VRAM can stop a workload from running or force you to lower your settings.
+- **RAM:** Prioritize enough capacity for the project plus simultaneous applications. For critical workloads, consider the memory kit, the QVL and verify stability.
+- **Storage:** You can separate the OS drive, the project/scratch drive and the archive drive to manage capacity and workflow.
+- **PSU & Cooling:** Choose a quality power supply suited to long-term load; make sure CPU/GPU cooling can sustain continuous rendering.
+
+## How to allocate the budget
+
+1. Identify the main software and the corresponding workload benchmarks.
+2. Find the component that most directly affects how long the work takes.
+3. Budget for the required RAM/VRAM capacity before upgrading components with less impact.
+4. Choose a platform with enough PCIe slots, M.2 slots, connectivity and expansion capability.
+5. Include monitors, backup storage and software licenses if they are part of the investment.
+
+## Workstation checklist
+
+- [ ] You have checked the software's system requirements and supported hardware list.
+- [ ] RAM capacity is enough for the largest project you expect.
+- [ ] VRAM covers the real scenes, models or timelines.
+- [ ] There are enough storage slots and connectivity ports.
+- [ ] The case supports the GPU, radiator and the number of drives.
+- [ ] The PSU has the right connectors and sensible headroom.
+- [ ] You have run a long workload and monitored temperatures and system errors.
+- [ ] You have a data backup plan.
+
+<div className="build-note">
+<strong>Principle:</strong> A good workstation is a machine that completes the workload reliably and saves time. A more expensive configuration does not automatically mean faster in every application.
+</div>
+
+## See also
+
+- [GPU Tier List](/docs/PC-Hardware/tier-list/gpu-tier-list)
+- [PSU Tier List](/docs/PC-Hardware/tier-list/psu-tier-list)
+- [PC Build Library](/docs/PC-Hardware/build-pc)
+

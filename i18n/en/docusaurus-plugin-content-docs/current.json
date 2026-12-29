@@ -1,0 +1,66 @@
+{
+  "version.label": {
+    "message": "Next",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Python 🐍": {
+    "message": "Python 🐍",
+    "description": "The label for category Python 🐍 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Python cơ bản": {
+    "message": "Python Basics",
+    "description": "The label for category Python cơ bản in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Web Development 🌐": {
+    "message": "Web Development 🌐",
+    "description": "The label for category Web Development 🌐 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Docker": {
+    "message": "Docker",
+    "description": "The label for category Docker in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.ngork": {
+    "message": "ngork",
+    "description": "The label for category ngork in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.SPNC": {
+    "message": "SPNC",
+    "description": "The label for category SPNC in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.PC Hardware 🖥️": {
+    "message": "PC Hardware 🖥️",
+    "description": "The label for category PC Hardware 🖥️ in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Build PC": {
+    "message": "Build PC",
+    "description": "The label for category Build PC in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Tier List": {
+    "message": "Tier List",
+    "description": "The label for category Tier List in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Giáo dục 🎓": {
+    "message": "Education 🎓",
+    "description": "The label for category Giáo dục 🎓 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.STEM & Công nghệ 🔬": {
+    "message": "STEM & Technology 🔬",
+    "description": "The label for category STEM & Công nghệ 🔬 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.STEM Tiểu học": {
+    "message": "Elementary STEM",
+    "description": "The label for category STEM Tiểu học in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Kinh nghiệm 💡": {
+    "message": "Experience 💡",
+    "description": "The label for category Kinh nghiệm 💡 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.Dự án 🚀": {
+    "message": "Projects 🚀",
+    "description": "The label for category Dự án 🚀 in sidebar tutorialSidebar"
+  },
+  "sidebar.tutorialSidebar.category.AR-IO 🛰️": {
+    "message": "AR-IO 🛰️",
+    "description": "The label for category AR-IO 🛰️ in sidebar tutorialSidebar"
+  }
+}

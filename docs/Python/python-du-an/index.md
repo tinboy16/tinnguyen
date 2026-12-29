@@ -1,9 +1,3 @@
-
----
-
-# 2. `docs/Python/python-du-an/index.md`
-
-```md
 ---
 title: Dự án Python
 sidebar_position: 1

@@ -1,36 +1,53 @@
 
 // @ts-check
 
-// CTRL+F for "set this" to find all the fields with placeholder values.
-// For other configuration options,
-// see: https://docusaurus.io/docs/api/themes/configuration
-
 import {themes as prismThemes} from 'prism-react-renderer';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
-    title: 'Trang lưu trữ tài liệu',
+    title: 'Tín Nguyễn - Trang lưu trữ tài liệu',
     favicon: 'img/favicon.ico',
 
-    // The url for your site: <url>/<baseUrl>/
+    // Website URL
     url: 'https://docs.tinnguyen.xyz',
     baseUrl: '/',
 
-    // GitHub pages deployment config.
+    // Deployment
     organizationName: 'Tín Nguyễn',
     projectName: 'TinNguyen',
     trailingSlash: false,
 
+    // Broken links
     onBrokenLinks: 'throw',
     onBrokenMarkdownLinks: 'warn',
 
+    // ========================================
+    // INTERNATIONALIZATION
+    // ========================================
     i18n: {
-        defaultLocale: 'en',
-        locales: ['en'],
+        defaultLocale: 'vi',
+        locales: ['vi', 'en'],
+
+        localeConfigs: {
+            vi: {
+                label: 'Tiếng Việt',
+                direction: 'ltr',
+                htmlLang: 'vi-VN',
+            },
+
+            en: {
+                label: 'English',
+                direction: 'ltr',
+                htmlLang: 'en-US',
+            },
+        },
     },
 
+    // ========================================
+    // PRESETS
+    // ========================================
     presets: [
         [
             'classic',
@@ -41,6 +58,7 @@ const config = {
                     remarkPlugins: [remarkMath],
                     rehypePlugins: [rehypeKatex],
                 },
+
                 theme: {
                     customCss: './src/css/custom.scss',
                 },
@@ -48,25 +66,34 @@ const config = {
         ],
     ],
 
+    // ========================================
+    // THEME CONFIG
+    // ========================================
     themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
         image: 'img/logo.svg',
 
+        // Documentation sidebar
         docs: {
             sidebar: {
                 hideable: true,
             },
         },
 
-        // Navbar
+        // ========================================
+        // NAVBAR
+        // ========================================
         navbar: {
             title: 'Tín Nguyễn',
+
             logo: {
-                alt: 'My Site Logo',
+                alt: 'Tín Nguyễn Logo',
                 src: 'img/logo.svg',
             },
+
             items: [
+                // Documentation
                 {
                     type: 'doc',
                     docId: 'intro',
@@ -81,25 +108,38 @@ const config = {
                     label: 'Build PC',
                 },
 
+                // Blog
                 {
-                    href: '/blog/intro',
+                    to: '/blog',
                     position: 'left',
                     label: 'Blog',
                 },
+
+                // GitHub
                 {
                     href: 'https://github.com/tinboy16/',
                     label: 'GitHub',
                     position: 'right',
                 },
+
+                // Language switcher
+                {
+                    type: 'localeDropdown',
+                    position: 'right',
+                },
             ],
         },
 
-        // Footer
+        // ========================================
+        // FOOTER
+        // ========================================
         footer: {
             style: 'dark',
+
             links: [
                 {
-                    title: 'Docs',
+                    title: 'Tài liệu',
+
                     items: [
                         {
                             label: 'Tài liệu',
@@ -107,8 +147,10 @@ const config = {
                         },
                     ],
                 },
+
                 {
-                    title: 'Contract',
+                    title: 'Liên hệ',
+
                     items: [
                         {
                             label: 'Telegram',
@@ -120,8 +162,10 @@ const config = {
                         },
                     ],
                 },
+
                 {
-                    title: 'More',
+                    title: 'Khác',
+
                     items: [
                         {
                             label: 'Blog',
@@ -134,31 +178,45 @@ const config = {
                     ],
                 },
             ],
-            copyright: `Copyright © ${new Date().getFullYear()} Tín nguyễn, Inc.`,
+
+            copyright: `Copyright © ${new Date().getFullYear()} Tín Nguyễn. All rights reserved.`,
         },
 
+        // ========================================
+        // PRISM CODE HIGHLIGHTING
+        // ========================================
         prism: {
             theme: prismThemes.github,
             darkTheme: prismThemes.dracula,
         },
     }),
 
+    // ========================================
+    // STYLESHEETS
+    // ========================================
     stylesheets: [
         {
             href: 'https://cdn.jsdelivr.net/npm/katex@0.13.24/dist/katex.min.css',
             type: 'text/css',
+
             integrity:
                 'sha384-odtC+0UGzzFL/6PNoE8rX/SPcQDXBJ+uRepguP4QkPCm2LBxH3FA3y+fKSiJ+AmM',
+
             crossorigin: 'anonymous',
         },
     ],
 
+    // ========================================
+    // PLUGINS
+    // ========================================
     plugins: [
         'docusaurus-plugin-sass',
 
+        // Disable used exports optimization
         async function disableUsedExports() {
             return {
                 name: 'disable-used-exports',
+
                 configureWebpack() {
                     return {
                         optimization: {
@@ -169,6 +227,7 @@ const config = {
             };
         },
 
+        // Google Analytics
         [
             '@docusaurus/plugin-google-gtag',
             {
@@ -178,9 +237,13 @@ const config = {
         ],
     ],
 
+    // ========================================
+    // LOCAL SEARCH
+    // ========================================
     themes: [
         [
             require.resolve('@easyops-cn/docusaurus-search-local'),
+
             /** @type {import("@easyops-cn/docusaurus-search-local").PluginOptions} */
             ({
                 hashed: true,

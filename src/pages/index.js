@@ -20,14 +20,14 @@ const categories = [
         title: 'Python',
         description:
             'Học Python từ cơ bản đến nâng cao, kèm ví dụ và các dự án thực hành.',
-        link: '/docs/Python',
+        link: '/docs/python',
     },
     {
         icon: '🌐',
         title: 'Web Development',
         description:
             'Kiến thức và kinh nghiệm xây dựng website, frontend, backend và hệ thống web.',
-        link: '/docs/Web',
+        link: '/docs/web',
     },
     {
         icon: '🎓',
@@ -41,7 +41,7 @@ const categories = [
         title: 'STEM & Công nghệ',
         description:
             'Arduino, điện tử, IoT và những dự án công nghệ thực hành.',
-        link: '/docs/STEM',
+        link: '/docs/stem',
     },
     {
         icon: '💡',
@@ -82,7 +82,7 @@ const posts = [
         title: 'Các dự án STEM thực hành',
         description:
             'Những ý tưởng và dự án STEM kết hợp Tin học, điện tử và công nghệ.',
-        link: '/docs/STEM',
+        link: '/docs/stem',
     },
 ];
 
@@ -339,7 +339,7 @@ export default function Home() {
 
                         <Link
                             className={styles.pythonLink}
-                            to="/docs/Python"
+                            to="/docs/python"
                         >
                             Xem tài liệu Python →
                         </Link>

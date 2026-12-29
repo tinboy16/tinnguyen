@@ -1,0 +1,27 @@
+
+{
+  "title": {
+    "message": "Tín Nguyễn",
+    "description": "The title in the navbar"
+  },
+  "logo.alt": {
+    "message": "Tín Nguyễn Logo",
+    "description": "The alt text of navbar logo"
+  },
+  "item.label.Tài liệu": {
+    "message": "Documentation",
+    "description": "Navbar item with label Tài liệu"
+  },
+  "item.label.Build PC": {
+    "message": "PC Builder",
+    "description": "Navbar item with label Build PC"
+  },
+  "item.label.Blog": {
+    "message": "Blog",
+    "description": "Navbar item with label Blog"
+  },
+  "item.label.GitHub": {
+    "message": "GitHub",
+    "description": "Navbar item with label GitHub"
+  }
+}

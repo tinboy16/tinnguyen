@@ -1,0 +1,128 @@
+---
+title: "AI PC & Local LLM – Building a Machine That Runs AI Locally"
+sidebar_label: "AI & Local LLM"
+description: "How to build a PC for Local LLMs, Ollama, inference, AI image generation and machine learning."
+slug: "/PC-Hardware/build-pc/ai-local"
+keywords:
+  - build pc
+  - pc hardware
+  - ai-&-local-llm
+---
+import Link from '@docusaurus/Link';
+
+<style>{`
+.build-hero{padding:36px 28px;border-radius:18px;background:linear-gradient(135deg,#0f172a,#164e63);color:#fff;margin:18px 0 28px}
+.build-hero .eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#67e8f9}
+.build-hero h1{color:#fff!important;font-size:clamp(28px,4vw,42px);margin:10px 0}
+.build-hero p{color:#dbeafe;max-width:760px;line-height:1.8;margin:0}
+.build-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.build-card{border:1px solid var(--ifm-color-emphasis-300);background:var(--ifm-card-background-color);border-radius:13px;padding:18px}
+.build-card h3{margin:0 0 8px;font-size:17px}.build-card p{font-size:14px;line-height:1.7;margin:0;color:var(--ifm-color-emphasis-700)}
+.build-note{border-left:4px solid var(--ifm-color-primary);background:var(--ifm-background-surface-color);padding:14px 18px;border-radius:0 9px 9px 0;margin:20px 0;line-height:1.7}
+.build-table{overflow-x:auto;margin:16px 0 24px}.build-table table{display:table;min-width:560px;width:100%}
+.build-pill{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--ifm-color-emphasis-200);font-size:12px;font-weight:700;margin:3px 4px 3px 0}
+@media(max-width:650px){.build-hero{padding:27px 19px}.build-grid{grid-template-columns:1fr}}
+`}
+</style>
+
+<div className="build-hero">
+<div className="eyebrow">PC HARDWARE / BUILD DATABASE</div>
+<h1>AI & LOCAL LLM</h1>
+<p>A machine that runs AI locally has to be built around a specific model, framework and workload. GPU VRAM is often the key limit for inference, but system RAM, memory bandwidth, storage, cooling capability and the power supply also need to be taken into account.</p>
+</div>
+
+## Defining the AI workload
+
+<div className="build-table">
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Priority factors</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local LLM inference</td>
+<td>VRAM, RAM, memory bandwidth</td>
+<td>Depends on the parameter count, quantization and context length</td>
+</tr>
+<tr>
+<td>AI image generation</td>
+<td>GPU, VRAM, framework support</td>
+<td>Resolution, batch size and the model affect memory use</td>
+</tr>
+<tr>
+<td>Fine-tuning / training</td>
+<td>VRAM, GPU compute, RAM, storage</td>
+<td>Depends on the training technique and the model size</td>
+</tr>
+<tr>
+<td>AI development</td>
+<td>CPU, RAM, GPU, SSD</td>
+<td>Docker, datasets, environments and many services running at once</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+## VRAM is the resource you must plan for first
+
+The required VRAM cannot be determined from the model name alone. It depends on:
+
+- The number of parameters and the weight format.
+- The quantization level (for example 4-bit, 8-bit or other formats).
+- The context length and the KV cache.
+- Batch size, concurrency and the inference framework.
+- The memory reserved for the runtime, CUDA and other tasks.
+
+<div className="build-note">
+<strong>Do not apply a fixed formula:</strong> A model may run on a given configuration but run out of memory when you increase the context, the batch size or the number of concurrent sessions. Check the actual requirements of the model and of the software you intend to use.
+</div>
+
+
+## Choosing hardware for an AI PC
+
+<div className="build-grid">
+<div className="build-card">
+<h3>🧠 GPU & VRAM</h3>
+<p>Check VRAM capacity, architecture, framework support, drivers and tensor/compute performance.</p>
+</div>
+<div className="build-card">
+<h3>💾 System RAM</h3>
+<p>Enough for the OS, containers, datasets, model offload and services running at the same time. Check the motherboard's upgrade capability.</p>
+</div>
+<div className="build-card">
+<h3>⚡ PSU</h3>
+<p>Account for CPU/GPU load, transient power, connectors and continuous operation. See the PSU Tier List.</p>
+</div>
+<div className="build-card">
+<h3>🌬️ Case & Cooling</h3>
+<p>Prioritize airflow, spacing between GPUs, sustained-load temperatures and cable routing space.</p>
+</div>
+</div>
+
+## One GPU or multiple GPUs?
+
+- **One GPU:** Easier to deploy, fewer requirements on the motherboard, power supply and cooling; suitable for many personal use cases.
+- **Multiple GPUs:** You need to check the number of PCIe slots, lanes, physical spacing, power supply, airflow and whether the framework supports it.
+- **VRAM does not add up by default:** Multiple GPUs do not automatically become a single VRAM pool. How a model is split depends on the software and the parallelism method.
+
+## Checklist before building an AI machine
+
+- [ ] Finalize the model, framework and workload before buying the GPU.
+- [ ] Estimate VRAM for weights, KV cache and runtime.
+- [ ] Check CUDA/ROCm support and the drivers required by the software.
+- [ ] Choose a CPU/motherboard with enough lanes and slots for your GPU plan.
+- [ ] Check RAM, SSD and the size of your datasets/models.
+- [ ] Calculate PSU wattage, connectors and continuous load.
+- [ ] Ensure airflow and spacing between cards.
+- [ ] Check temperatures, stability and power consumption during long runs.
+
+## See also
+
+- [GPU Tier List](/docs/PC-Hardware/tier-list/gpu-tier-list)
+- [PSU Tier List](/docs/PC-Hardware/tier-list/psu-tier-list)
+- [PC Build Library](/docs/PC-Hardware/build-pc)
+

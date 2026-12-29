@@ -1,0 +1,995 @@
+---
+title: Build PC – Computer Configuration Library
+sidebar_label: Build PC
+description: A library of Gaming, Workstation, Local AI and Office computer configurations. How to choose components, check compatibility and optimize performance per price.
+slug: /PC-Hardware/build-pc
+keywords:
+  - build pc
+  - computer configuration
+  - gaming pc
+  - workstation pc
+  - ai pc
+  - pc builder
+  - gaming pc build
+  - computer component selection
+---
+
+import Link from '@docusaurus/Link';
+
+<style>{`
+  /* ==========================================
+     DESIGN TOKENS (bp- prefix, safe for global scope)
+     ========================================== */
+  :root {
+    --bp-accent: #06b6d4;
+    --bp-accent-2: #3b82f6;
+    --bp-accent-soft: rgba(6, 182, 212, .12);
+    --bp-card-border: var(--ifm-color-emphasis-200);
+    --bp-card-bg: var(--ifm-card-background-color);
+    --bp-muted: var(--ifm-color-emphasis-700);
+    --bp-radius-sm: 10px;
+    --bp-radius-md: 14px;
+    --bp-radius-lg: 20px;
+    --bp-shadow-1: 0 1px 2px rgba(0, 0, 0, .04), 0 4px 12px rgba(0, 0, 0, .05);
+    --bp-shadow-2: 0 8px 24px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .04);
+    --bp-shadow-accent: 0 10px 30px rgba(6, 182, 212, .25);
+    --bp-ease: cubic-bezier(.4, 0, .2, 1);
+    --bp-speed: .28s;
+  }
+
+  [data-theme='dark'] {
+    --bp-card-border: rgba(148, 163, 184, .18);
+    --bp-card-bg: rgba(30, 41, 59, .55);
+    --bp-shadow-1: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .35);
+    --bp-shadow-2: 0 8px 24px rgba(0, 0, 0, .45), 0 2px 6px rgba(0, 0, 0, .3);
+  }
+
+  /* ==========================================
+     HEADINGS (markdown ##) — top-level
+     ========================================== */
+  .bp-hero ~ h2 {
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 850;
+    letter-spacing: -.5px;
+    margin: 48px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--bp-card-border);
+    position: relative;
+  }
+
+  .bp-hero ~ h2::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 56px;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--bp-accent), var(--bp-accent-2));
+  }
+
+  /* count badge via ::after — does not appear in the TOC */
+  .bp-hero ~ h2::after {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    margin-left: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--bp-card-border);
+    background: var(--bp-card-bg);
+    color: var(--bp-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .4px;
+  }
+
+  .bp-hero ~ h2:nth-of-type(1)::after { content: '4 main groups'; }
+  .bp-hero ~ h2:nth-of-type(2)::after { content: '4 tiers'; }
+  .bp-hero ~ h2:nth-of-type(3)::after { content: '8 components'; }
+  .bp-hero ~ h2:nth-of-type(4)::after { content: '6 steps'; }
+  .bp-hero ~ h2:nth-of-type(5)::after { content: '4 tools'; }
+  .bp-hero ~ h2:nth-of-type(6)::after { content: none; display: none; }
+
+  /* ==========================================
+     PARAGRAPHS & LISTS — top-level
+     ========================================== */
+  .bp-hero ~ p {
+    color: var(--bp-muted);
+    line-height: 1.75;
+    margin: 0 0 8px;
+  }
+
+  .bp-hero ~ ul {
+    padding-left: 22px;
+    margin: 16px 0 24px;
+    color: var(--ifm-color-emphasis-800);
+  }
+
+  .bp-hero ~ ul li {
+    margin: 8px 0;
+    line-height: 1.7;
+  }
+
+  .bp-hero ~ ul li::marker {
+    color: var(--bp-accent);
+  }
+
+  .bp-hero ~ ul li strong {
+    color: var(--ifm-heading-color);
+    font-weight: 800;
+  }
+
+  /* ==========================================
+     HERO
+     ========================================== */
+  .bp-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 56px 40px 60px;
+    border-radius: var(--bp-radius-lg);
+    color: white;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(6, 182, 212, .35), transparent 38%),
+      radial-gradient(circle at 12% 100%, rgba(59, 130, 246, .28), transparent 42%),
+      linear-gradient(135deg, #0b1220 0%, #172554 55%, #164e63 100%);
+    box-shadow: var(--bp-shadow-2);
+    margin-bottom: 42px;
+  }
+
+  .bp-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(103, 232, 249, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(103, 232, 249, .07) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse at 30% 40%, black 30%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse at 30% 40%, black 30%, transparent 72%);
+    z-index: -1;
+  }
+
+  .bp-hero::after {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -60px;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(6, 182, 212, .45) 0%, transparent 68%);
+    filter: blur(20px);
+    z-index: -1;
+    animation: bp-float 8s ease-in-out infinite;
+  }
+
+  @keyframes bp-float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(-16px, 12px) scale(1.06); }
+  }
+
+  .bp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(103, 232, 249, .35);
+    background: rgba(8, 47, 73, .55);
+    color: #67e8f9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 18px;
+    backdrop-filter: blur(6px);
+  }
+
+  .bp-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+
+  .bp-title {
+    color: #fff !important;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 950;
+    letter-spacing: -1.6px;
+    line-height: 1.08;
+    margin: 0 0 18px;
+    background: linear-gradient(135deg, #fff 40%, #67e8f9 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .bp-description {
+    max-width: 640px;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.75;
+    margin: 0 0 26px;
+  }
+
+  .bp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .bp-tag {
+    padding: 7px 13px;
+    border-radius: 8px;
+    border: 1px solid rgba(103, 232, 249, .25);
+    background: rgba(8, 47, 73, .55);
+    color: #a5f3fc;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    backdrop-filter: blur(6px);
+    transition: all var(--bp-speed) var(--bp-ease);
+  }
+
+  .bp-tag:hover {
+    border-color: rgba(103, 232, 249, .65);
+    background: rgba(8, 145, 178, .35);
+    transform: translateY(-1px);
+  }
+
+  .bp-builder-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 26px;
+    margin-top: 26px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #06b6d4, #0284c7);
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .3px;
+    text-decoration: none !important;
+    box-shadow: var(--bp-shadow-accent);
+    transition: all var(--bp-speed) var(--bp-ease);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bp-builder-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255, 255, 255, .18) 50%, transparent 80%);
+    transform: translateX(-110%);
+    transition: transform .55s var(--bp-ease);
+  }
+
+  .bp-builder-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(6, 182, 212, .42);
+    background: linear-gradient(135deg, #0891b2, #0369a1);
+  }
+
+  .bp-builder-button:hover::after {
+    transform: translateX(110%);
+  }
+
+  .bp-builder-button span {
+    font-size: 18px;
+    line-height: 1;
+  }
+
+  /* ==========================================
+     CARDS GRID
+     ========================================== */
+  .bp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 20px 0 36px;
+  }
+
+  .bp-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    min-height: 210px;
+    border-radius: var(--bp-radius-md);
+    border: 1px solid var(--bp-card-border);
+    background: var(--bp-card-bg);
+    color: var(--ifm-font-color-base) !important;
+    text-decoration: none !important;
+    box-shadow: var(--bp-shadow-1);
+    transition:
+      transform var(--bp-speed) var(--bp-ease),
+      border-color var(--bp-speed) var(--bp-ease),
+      box-shadow var(--bp-speed) var(--bp-ease);
+    overflow: hidden;
+  }
+
+  .bp-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--bp-accent), var(--bp-accent-2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity var(--bp-speed) var(--bp-ease);
+    pointer-events: none;
+  }
+
+  .bp-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--bp-shadow-2);
+    border-color: transparent;
+  }
+
+  .bp-card:hover::before {
+    opacity: 1;
+  }
+
+  .bp-card:focus-visible {
+    outline: 2px solid var(--bp-accent);
+    outline-offset: 3px;
+  }
+
+  .bp-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, var(--bp-accent-soft), rgba(59, 130, 246, .14));
+    border: 1px solid var(--bp-card-border);
+    transition: transform var(--bp-speed) var(--bp-ease);
+  }
+
+  .bp-card:hover .bp-icon {
+    transform: scale(1.06) rotate(-3deg);
+  }
+
+  .bp-card h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.2px;
+    margin: 0 0 8px;
+    color: var(--ifm-heading-color);
+  }
+
+  .bp-card p {
+    color: var(--bp-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+    flex: 1;
+  }
+
+  .bp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--bp-accent);
+    font-weight: 800;
+    font-size: 12.5px;
+    letter-spacing: .2px;
+    transition: gap var(--bp-speed) var(--bp-ease);
+  }
+
+  .bp-card:hover .bp-link {
+    gap: 8px;
+  }
+
+  /* ==========================================
+     PROCESS / FEATURE STEPS
+     ========================================== */
+  .bp-feature {
+    padding: 28px;
+    border-radius: var(--bp-radius-md);
+    border: 1px solid var(--bp-card-border);
+    background: var(--bp-card-bg);
+    box-shadow: var(--bp-shadow-1);
+    margin: 20px 0 36px;
+  }
+
+  .bp-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 20px;
+  }
+
+  .bp-feature-item {
+    position: relative;
+    padding: 4px 0 0;
+  }
+
+  .bp-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--bp-accent), var(--bp-accent-2));
+    color: #fff;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    box-shadow: 0 6px 16px rgba(6, 182, 212, .28);
+    margin-bottom: 12px;
+  }
+
+  .bp-feature-item strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ifm-heading-color);
+    margin-bottom: 5px;
+  }
+
+  .bp-feature-item p {
+    color: var(--bp-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ==========================================
+     TABLE
+     ========================================== */
+  .bp-table-wrap {
+    margin: 18px 0 32px;
+    border: 1px solid var(--bp-card-border);
+    border-radius: var(--bp-radius-md);
+    overflow: hidden;
+    background: var(--bp-card-bg);
+    box-shadow: var(--bp-shadow-1);
+  }
+
+  .bp-table-wrap table {
+    width: 100%;
+    min-width: 560px;
+    display: table;
+    margin: 0;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .bp-table-wrap thead th {
+    background: var(--bp-accent-soft);
+    color: var(--ifm-heading-color);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--bp-card-border);
+  }
+
+  .bp-table-wrap tbody td {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--bp-card-border);
+    color: var(--ifm-font-color-base);
+    vertical-align: top;
+  }
+
+  .bp-table-wrap tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .bp-table-wrap tbody tr {
+    transition: background var(--bp-speed) var(--bp-ease);
+  }
+
+  .bp-table-wrap tbody tr:hover {
+    background: var(--bp-accent-soft);
+  }
+
+  .bp-table-wrap tbody td:first-child {
+    font-weight: 800;
+    color: var(--ifm-heading-color);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 700px) {
+    .bp-table-wrap {
+      overflow-x: auto;
+    }
+  }
+
+  /* ==========================================
+     NOTE
+     ========================================== */
+  .bp-note {
+    position: relative;
+    border-left: 4px solid var(--bp-accent);
+    background: linear-gradient(90deg, var(--bp-accent-soft), transparent 60%);
+    border-radius: 0 var(--bp-radius-sm) var(--bp-radius-sm) 0;
+    padding: 18px 22px;
+    margin: 28px 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ifm-font-color-base);
+  }
+
+  .bp-note strong {
+    display: inline-block;
+    color: var(--ifm-heading-color);
+    font-weight: 850;
+  }
+
+  .bp-note p {
+    margin: 8px 0 0 !important;
+    color: var(--bp-muted);
+  }
+
+  /* ==========================================
+     CTA
+     ========================================== */
+  .bp-cta {
+    position: relative;
+    overflow: hidden;
+    padding: 40px 36px;
+    margin-top: 44px;
+    border-radius: var(--bp-radius-lg);
+    background:
+      radial-gradient(circle at 90% 20%, rgba(6, 182, 212, .35), transparent 42%),
+      linear-gradient(135deg, #0b1220 0%, #164e63 100%);
+    color: white;
+    box-shadow: var(--bp-shadow-2);
+  }
+
+  .bp-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 15% 100%, rgba(59, 130, 246, .28), transparent 45%);
+    pointer-events: none;
+  }
+
+  .bp-cta > * {
+    position: relative;
+  }
+
+  .bp-cta h2 {
+    color: white !important;
+    font-size: clamp(22px, 2.4vw, 28px);
+    font-weight: 850;
+    letter-spacing: -.4px;
+    margin: 0 0 14px;
+  }
+
+  .bp-cta p {
+    max-width: 620px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    margin: 0 0 4px;
+  }
+
+  .bp-cta .bp-builder-button {
+    margin-top: 18px;
+  }
+
+  .bp-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 18px 0 0 10px;
+    padding: 13px 20px;
+    border: 1px solid rgba(103, 232, 249, .4);
+    border-radius: 11px;
+    background: rgba(8, 47, 73, .35);
+    color: #a5f3fc !important;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: all var(--bp-speed) var(--bp-ease);
+    backdrop-filter: blur(6px);
+  }
+
+  .bp-cta-secondary:hover {
+    background: rgba(8, 145, 178, .35);
+    border-color: rgba(103, 232, 249, .7);
+    color: white !important;
+    transform: translateY(-2px);
+  }
+
+  /* ==========================================
+     ENTRANCE ANIMATIONS
+     ========================================== */
+  @media (prefers-reduced-motion: no-preference) {
+    .bp-hero,
+    .bp-grid,
+    .bp-feature,
+    .bp-table-wrap,
+    .bp-note,
+    .bp-cta {
+      animation: bp-fade-up .6s var(--bp-ease) both;
+    }
+
+    .bp-grid { animation-delay: .05s; }
+    .bp-feature { animation-delay: .1s; }
+    .bp-table-wrap { animation-delay: .15s; }
+    .bp-note { animation-delay: .2s; }
+    .bp-cta { animation-delay: .25s; }
+  }
+
+  @keyframes bp-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ==========================================
+     RESPONSIVE
+     ========================================== */
+  @media (max-width: 900px) {
+    .bp-hero {
+      padding: 44px 28px 48px;
+    }
+
+    .bp-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .bp-feature-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 650px) {
+    .bp-hero {
+      padding: 34px 20px 38px;
+      border-radius: var(--bp-radius-md);
+      margin-bottom: 28px;
+    }
+
+    .bp-title {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+
+    .bp-description {
+      font-size: 14px;
+    }
+
+    .bp-hero ~ h2 {
+      font-size: 22px;
+      margin-top: 36px;
+    }
+
+    .bp-hero ~ h2::after {
+      font-size: 10.5px;
+      padding: 3px 8px;
+      margin-left: 8px;
+    }
+
+    .bp-feature {
+      padding: 20px;
+    }
+
+    .bp-feature-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .bp-builder-button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .bp-cta {
+      padding: 28px 20px;
+      border-radius: var(--bp-radius-md);
+    }
+
+    .bp-cta-secondary {
+      margin-left: 0;
+      margin-top: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .bp-table-wrap thead th,
+    .bp-table-wrap tbody td {
+      padding: 11px 14px;
+      font-size: 12.5px;
+    }
+  }
+`}</style>
+
+<div className="bp-hero">
+  <div className="bp-eyebrow">PC HARDWARE / BUILD DATABASE</div>
+
+  <h1 className="bp-title">BUILD YOUR PC</h1>
+
+  <p className="bp-description">
+    Explore a library of PC configurations built around each type of use.
+    From Gaming and Workstations to Local AI. Choose components smartly,
+    make sure everything is compatible and get the best performance for the price.
+  </p>
+
+  <div className="bp-tags">
+    <span className="bp-tag">GAMING PC</span>
+    <span className="bp-tag">WORKSTATION</span>
+    <span className="bp-tag">AI / LLM</span>
+    <span className="bp-tag">OFFICE PC</span>
+    <span className="bp-tag">HARDWARE DATABASE</span>
+  </div>
+
+  <Link className="bp-builder-button" to="/build-pc">
+    <span>⚙</span> START BUILDING YOUR PC <span>→</span>
+  </Link>
+</div>
+
+## Explore configurations by use case
+
+Each configuration group has its own component selection direction. Choose your main use case to learn how to build a suitable system.
+
+<div className="bp-grid">
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/gaming">
+    <div className="bp-icon">🎮</div>
+    <h3>Gaming PC</h3>
+    <p>
+      Gaming configurations from entry level to high end.
+      Optimized for FPS at Full HD, 2K and 4K resolution,
+      balancing CPU, GPU and memory.
+    </p>
+    <span className="bp-link">Explore Gaming Builds →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/workstation">
+    <div className="bp-icon">🎬</div>
+    <h3>Workstation PC</h3>
+    <p>
+      Systems for video editing, 3D design,
+      rendering, CAD, image processing, programming
+      and professional applications.
+    </p>
+    <span className="bp-link">Explore Workstations →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/ai-local">
+    <div className="bp-icon">🤖</div>
+    <h3>AI &amp; Local LLM</h3>
+    <p>
+      Configurations for running AI locally, Ollama, LLMs,
+      Stable Diffusion and Machine Learning.
+      Focused on VRAM, GPU compute and RAM.
+    </p>
+    <span className="bp-link">Explore AI Builds →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/office">
+    <div className="bp-icon">💼</div>
+    <h3>Office &amp; Productivity</h3>
+    <p>
+      Office, study, work,
+      multitasking and entertainment machines. Focused on stability,
+      power efficiency and sensible cost.
+    </p>
+    <span className="bp-link">Explore Office Builds →</span>
+  </Link>
+
+</div>
+
+
+## Configuration library by budget
+
+Configurations grouped by investment level, so you can easily find the balance between cost and performance.
+
+<div className="bp-grid">
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/budget">
+    <div className="bp-icon">💰</div>
+    <h3>Budget Build</h3>
+    <p>
+      Optimized investment cost, choosing components
+      with good performance per price.
+    </p>
+    <span className="bp-link">See budget configurations →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/mid-range">
+    <div className="bp-icon">⚖️</div>
+    <h3>Mid-Range Build</h3>
+    <p>
+      A segment that balances performance,
+      upgradeability and investment cost.
+    </p>
+    <span className="bp-link">See mid-range configurations →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/high-end">
+    <div className="bp-icon">🚀</div>
+    <h3>High-End Build</h3>
+    <p>
+      High-performance systems for Gaming,
+      content creation and demanding work.
+    </p>
+    <span className="bp-link">See high-end configurations →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/build-pc/enthusiast">
+    <div className="bp-icon">👑</div>
+    <h3>Enthusiast Build</h3>
+    <p>
+      Premium systems with maximum performance,
+      hardware expansion and customization.
+    </p>
+    <span className="bp-link">See Enthusiast configurations →</span>
+  </Link>
+
+</div>
+
+## Components of a PC
+
+A complete configuration needs to be chosen as a whole. Do not focus only on the CPU or GPU while ignoring compatibility and the quality of the remaining components.
+
+<div className="bp-table-wrap">
+
+| Component | Role | What to check |
+| --- | --- | --- |
+| CPU | Central processing unit | Socket, performance, power |
+| GPU | Graphics and compute | VRAM, performance, size |
+| Mainboard | Connects the whole system | Socket, chipset, RAM, PCIe |
+| RAM | System memory | DDR4/DDR5, capacity, speed |
+| SSD | Data storage | NVMe, PCIe, NAND, TBW |
+| PSU | Supplies power to the system | Quality, wattage, ATX standard |
+| Cooling | CPU and system cooling | TDP, size, noise |
+| Case | Chassis and airflow | Form factor, airflow, clearance |
+
+</div>
+
+
+## PC configuration building process
+
+<div className="bp-feature">
+  <div className="bp-feature-grid">
+
+    <div className="bp-feature-item">
+      <div className="bp-number">01</div>
+      <strong>Define your needs</strong>
+      <p>Gaming, AI, graphics, programming or office.</p>
+    </div>
+
+    <div className="bp-feature-item">
+      <div className="bp-number">02</div>
+      <strong>Allocate the budget</strong>
+      <p>Set the investment level and prioritize performance.</p>
+    </div>
+
+    <div className="bp-feature-item">
+      <div className="bp-number">03</div>
+      <strong>Choose CPU &amp; GPU</strong>
+      <p>Build the core performance platform.</p>
+    </div>
+
+    <div className="bp-feature-item">
+      <div className="bp-number">04</div>
+      <strong>Choose supporting components</strong>
+      <p>Mainboard, RAM, SSD, PSU and cooling.</p>
+    </div>
+
+    <div className="bp-feature-item">
+      <div className="bp-number">05</div>
+      <strong>Check compatibility</strong>
+      <p>Socket, dimensions, power and BIOS.</p>
+    </div>
+
+    <div className="bp-feature-item">
+      <div className="bp-number">06</div>
+      <strong>Overall review</strong>
+      <p>Check temperatures, stability and performance.</p>
+    </div>
+
+  </div>
+</div>
+
+## Component lookup tools
+
+Combine the hardware databases to evaluate each component before adding it to a configuration.
+
+<div className="bp-grid">
+
+  <Link className="bp-card" to="/docs/PC-Hardware/tier-list/psu-tier-list">
+    <div className="bp-icon">⚡</div>
+    <h3>PSU Tier List</h3>
+    <p>
+      Look up and classify power supplies by quality,
+      design platform, wattage and technical standards.
+    </p>
+    <span className="bp-link">Look up power supplies →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/tier-list/gpu-tier-list">
+    <div className="bp-icon">🎮</div>
+    <h3>GPU Tier List</h3>
+    <p>
+      Compare graphics cards by performance,
+      VRAM, architecture and usage segment.
+    </p>
+    <span className="bp-link">Look up graphics cards →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/linh-kien">
+    <div className="bp-icon">🔧</div>
+    <h3>Hardware Database</h3>
+    <p>
+      Learn the specifications and characteristics
+      of each group of computer components.
+    </p>
+    <span className="bp-link">Explore components →</span>
+  </Link>
+
+  <Link className="bp-card" to="/docs/PC-Hardware/huong-dan">
+    <div className="bp-icon">📚</div>
+    <h3>Build Guide</h3>
+    <p>
+      Assembly instructions, BIOS setup,
+      system optimization and stability testing.
+    </p>
+    <span className="bp-link">View the technical guide →</span>
+  </Link>
+
+</div>
+
+
+## Configuration evaluation principles
+
+- **Compatibility:** Make sure components are compatible in socket, chipset, memory standard and dimensions.
+- **Performance:** Evaluate real-world performance for the intended use case.
+- **Power Delivery:** Choose a PSU that suits the power consumption and the upgrade path.
+- **Thermal:** Ensure cooling capability and airflow for the whole system.
+- **Value:** Balance performance against price (Performance / Price).
+- **Upgrade Path:** Leave room for future upgrades without replacing the whole system.
+
+<div className="bp-note">
+  <strong>Note about reference configurations</strong>
+  <p>
+    PC configurations have to be evaluated against current selling prices, component revisions,
+    the distribution market and the time of building. The configurations in this library
+    are reference material; check prices and stock availability again
+    before buying.
+  </p>
+</div>
+
+<div className="bp-cta">
+  <h2>Start building your PC</h2>
+
+  <p>
+    Use the PC Builder tool to choose the CPU, Mainboard, RAM,
+    GPU, SSD, PSU, cooling and case. Check compatibility,
+    calculate the configuration price and find purchase links for components.
+  </p>
+
+  <Link className="bp-builder-button" to="/build-pc">
+    <span>⚙</span> OPEN THE PC BUILDER TOOL <span>→</span>
+  </Link>
+
+  <Link className="bp-cta-secondary" to="/docs/PC-Hardware/tier-list">
+    Explore the Hardware Tier List →
+  </Link>
+</div>
+

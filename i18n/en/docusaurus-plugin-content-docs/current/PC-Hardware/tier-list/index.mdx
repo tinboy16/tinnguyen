@@ -1,0 +1,291 @@
+---
+title: Hardware Tier List – PC Component Rankings & Reviews
+sidebar_label: Tier List
+description: A ranking system and database for PC hardware (PSU Tier List, GPU, CPU, SSD). Look up, compare and evaluate component quality before you build a computer configuration.
+slug: /PC-Hardware/tier-list
+keywords:
+  - hardware tier list
+  - pc component rankings
+  - psu tier list
+  - gpu tier list
+  - cpu tier list
+  - ssd tier list
+  - pc hardware review
+---
+
+import Link from '@docusaurus/Link';
+
+<style>{`
+.tl-hero {
+  padding: 48px 32px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #111827 0%, #1e3a5f 55%, #164e63 100%);
+  color: #ffffff;
+  margin-bottom: 36px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+
+.tl-hero-eyebrow {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #67e8f9;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+.tl-hero-title {
+  color: #ffffff !important;
+  font-size: clamp(32px, 5vw, 46px);
+  font-weight: 800;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.tl-hero-desc {
+  color: #cbd5e1;
+  font-size: 17px;
+  max-width: 680px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.tl-badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tl-badge {
+  background: rgba(22, 78, 99, 0.85);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  color: #a5f3fc;
+  padding: 6px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.tl-card {
+  text-decoration: none !important;
+  color: inherit !important;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 16px;
+  padding: 24px;
+  background: var(--ifm-card-background-color);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tl-card-active:hover {
+  transform: translateY(-4px);
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.tl-card-disabled {
+  opacity: 0.72;
+}
+
+.tl-card-icon {
+  font-size: 32px;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.tl-status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.tl-status-available {
+  color: #0891b2;
+}
+
+[data-theme='dark'] .tl-status-available {
+  color: #22d3ee;
+}
+
+.tl-status-soon {
+  color: var(--ifm-color-emphasis-600);
+}
+
+.tl-card-title {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.tl-card-desc {
+  color: var(--ifm-color-emphasis-700);
+  font-size: 14px;
+  line-height: 1.65;
+  margin-bottom: 18px;
+  flex: 1;
+  text-align: left;
+}
+
+.tl-card-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ifm-color-primary);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.tl-card-active:hover .tl-card-cta {
+  transform: translateX(4px);
+}
+
+.tl-steps-box {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background: var(--ifm-background-surface-color);
+}
+
+.tl-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.tl-step-num {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ifm-color-primary);
+  margin-bottom: 6px;
+}
+
+.tl-note-box {
+  padding: 18px 20px;
+  border-left: 4px solid var(--ifm-color-primary);
+  background: var(--ifm-background-surface-color);
+  border-radius: 0 10px 10px 0;
+}
+`}</style>
+
+<div className="container" style={{ padding: 0 }}>
+  <div className="tl-hero">
+    <div className="tl-hero-eyebrow">PC HARDWARE / DATABASE</div>
+
+    <h1 className="tl-hero-title">Hardware Tier List</h1>
+
+    <p className="tl-hero-desc">
+      A ranking system and database for computer (PC) hardware.
+      Look up and compare technical specifications and evaluate component
+      quality before deciding on a configuration.
+    </p>
+
+    <div className="tl-badge-group">
+      <span className="tl-badge">Component Database</span>
+      <span className="tl-badge">Lab & Community Ratings</span>
+      <span className="tl-badge">PC Building Guide</span>
+    </div>
+  </div>
+
+  <div style={{ marginBottom: '24px' }}>
+    <h2 style={{ marginBottom: '8px' }}>Tier List Categories</h2>
+    <p style={{ color: 'var(--ifm-color-emphasis-700)', margin: 0 }}>
+      Choose a component category below to browse the tier rankings and detailed technical notes.
+    </p>
+  </div>
+
+  <div className="tl-grid">
+    <Link
+      to="/docs/PC-Hardware/tier-list/psu-tier-list"
+      className="tl-card tl-card-active"
+    >
+      <div className="tl-card-icon">⚡</div>
+      <div className="tl-status tl-status-available">AVAILABLE • 1,421 MODELS</div>
+      <h3 className="tl-card-title">PSU Tier List (PC Power Supplies)</h3>
+      <p className="tl-card-desc">
+        A database of more than 1,420 computer power supplies, classified from Tier A+ to Tier F by wattage, ATX 3.x standard, ODM manufacturer and localized technical notes.
+      </p>
+      <span className="tl-card-cta">Explore the tier list →</span>
+    </Link>
+
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">🎮</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">GPU Tier List (Graphics Cards)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        Classification and comparison of NVIDIA, AMD and Intel graphics cards by real-world performance at 1080p, 2K and 4K and in graphics / AI workloads.
+      </p>
+    </div>
+
+
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">🧠</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">CPU Tier List (Processors)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        A roundup and ranking of Intel Core & AMD Ryzen processors by single-core and multi-core performance, power consumption and usage segment.
+      </p>
+    </div>
+
+    <div className="tl-card tl-card-disabled">
+      <div className="tl-card-icon">💾</div>
+      <div className="tl-status tl-status-soon">COMING SOON</div>
+      <h3 className="tl-card-title">Storage Tier List (SSDs)</h3>
+      <p className="tl-card-desc" style={{ marginBottom: 0 }}>
+        Tier rankings for NVMe PCIe 3.0 / 4.0 / 5.0 SSDs based on NAND flash type, DRAM cache, read/write speed and endurance (TBW).
+      </p>
+    </div>
+  </div>
+
+  <div className="tl-steps-box">
+    <h2 style={{ marginTop: 0, marginBottom: '20px' }}>How to use the Tier List effectively</h2>
+    <div className="tl-steps-grid">
+      <div>
+        <div className="tl-step-num">01</div>
+        <strong>Choose a component category</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Open the tier list for the type of computer component you need to look up.
+        </p>
+      </div>
+      <div>
+        <div className="tl-step-num">02</div>
+        <strong>Search and filter specifications</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Use the search bar and the filters by brand, tier level, wattage or connector standard to narrow down the options.
+        </p>
+      </div>
+      <div>
+        <div className="tl-step-num">03</div>
+        <strong>Read the technical notes carefully</strong>
+        <p style={{ fontSize: '14px', color: 'var(--ifm-color-emphasis-700)', marginTop: '6px', marginBottom: 0 }}>
+          Check the notes on internal components, fan noise and protection circuits for the exact model number before buying.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div className="tl-note-box">
+    <strong>Important note about the data</strong>
+    <p style={{
+      margin: '8px 0 0',
+      fontSize: '14px',
+      color: 'var(--ifm-color-emphasis-700)',
+      lineHeight: 1.7,
+      textAlign: 'left'
+    }}>
+      The Tier Lists are reference material based on aggregated measurement data. Rankings can change with hardware revisions, distribution region (230V or Full-range) and test conditions. Always verify the exact model name and year of manufacture of the component before spending your money.
+    </p>
+  </div>
+</div>
+

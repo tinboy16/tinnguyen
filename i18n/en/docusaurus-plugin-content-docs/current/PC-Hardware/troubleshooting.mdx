@@ -1,0 +1,170 @@
+---
+title: Troubleshooting – Fixing PC Problems
+description: How to identify, check and fix common computer hardware problems.
+---
+
+# Troubleshooting – Fixing PC Problems
+
+A compilation of common hardware issues, the possible causes and how to check them step by step.
+
+## 1. The computer does not power on
+
+**Symptoms:**
+
+- Pressing the power button produces no response.
+- Fans do not spin.
+- Motherboard LEDs do not light up.
+
+**Checks:**
+
+1. Check the wall outlet and the power cable.
+2. Check the PSU switch.
+3. Check the 24-pin motherboard power cable.
+4. Check the CPU EPS cable.
+5. Check the Power SW cable on the motherboard.
+6. Check the PSU and the motherboard if it still does not work.
+
+## 2. The computer powers on but shows no image
+
+**Symptoms:**
+
+- Fans spin but the screen shows nothing.
+- The monitor reports No Signal.
+- The motherboard reports a VGA, DRAM or CPU LED.
+
+**Checks:**
+
+1. Check the monitor and the video cable.
+2. Select the correct input source on the monitor.
+3. Check whether the GPU is fully seated.
+4. Check the GPU power cables.
+5. Test the RAM one stick at a time, in the correct slots.
+6. Check the debug LED or POST code on the motherboard.
+
+If the CPU has no iGPU, the display ports on the motherboard usually cannot output a signal.
+
+## 3. The computer keeps rebooting
+
+**Possible causes:**
+
+- Unstable RAM.
+- Incompatible BIOS.
+- Unstable power delivery.
+- CPU overheating.
+- Incorrect BIOS settings.
+
+**What to do:**
+
+- Disable XMP/EXPO to test.
+- Test the RAM one stick at a time.
+- Check the power connections.
+- Check the CPU cooler.
+- Restore the default BIOS settings when necessary.
+
+## 4. CPU overheating
+
+**Possible causes:**
+
+- The cooler is installed incorrectly.
+- Poor thermal paste contact.
+- The cooler fan or pump is not running.
+- Poor airflow inside the case.
+- High ambient temperature.
+
+**What to do:**
+
+1. Check the fan speed.
+2. Check the CPU_FAN or AIO_PUMP cable.
+3. Check the cooler's contact surface.
+4. Clean the dust out.
+5. Check the airflow inside the case.
+
+## 5. GPU errors or loss of signal
+
+**Symptoms:**
+
+- Black screen while gaming.
+- The GPU driver resets.
+- Games crash.
+- Performance drops unexpectedly.
+
+**What to do:**
+
+- Check the GPU power cables.
+- Check the GPU temperature.
+- Update or reinstall the appropriate driver.
+- Check the PSU.
+- Test the card in another system if possible.
+
+## 6. RAM does not show its full capacity
+
+**Possible causes:**
+
+- Not all RAM modules are installed.
+- A faulty RAM slot.
+- Incompatible RAM.
+- The BIOS does not yet support the configuration in use.
+
+**What to do:**
+
+1. Shut the machine down and disconnect power.
+2. Remove and reseat the RAM.
+3. Test one module at a time.
+4. Try the RAM slots in the order recommended by the motherboard manual.
+5. Check the capacity in the BIOS.
+
+## 7. SSD is not detected
+
+**Checks:**
+
+- The SSD is installed in the correct position.
+- The M.2 slot supports the type of SSD in use.
+- The SATA data and power cables, if it is a SATA SSD.
+- The storage settings in the BIOS.
+- Whether the SSD appears in Disk Management.
+
+Do not initialize or format the drive if the data on it still needs to be kept.
+
+## 8. The computer freezes or shows a blue screen
+
+**Possible causes:**
+
+- A faulty driver.
+- Unstable RAM.
+- Temperatures too high.
+- A failing storage drive.
+- Operating system errors.
+
+**What to do:**
+
+- Write down the error code.
+- Check the system event log.
+- Check the RAM.
+- Check the health of the SSD.
+- Update or roll back recent drivers.
+
+## 9. Quick check checklist
+
+| Symptom | Components to check |
+|---|---|
+| No power | PSU, power cable, motherboard |
+| No image | GPU, RAM, monitor |
+| Random restarts | RAM, PSU, temperatures |
+| CPU overheating | Cooler, thermal paste, fans |
+| GPU crash | Driver, GPU, PSU |
+| SSD not detected | SSD, M.2 slot, SATA |
+| Blue screen | RAM, driver, SSD |
+
+## Safety notes
+
+- Always disconnect power before removing or installing components.
+- Never open the PSU to attempt a repair.
+- Do not remove components while the computer is running.
+- If there is a burning smell, sparks or any sign of a short circuit, disconnect power and stop testing.
+- Back up your data before performing any operation that could affect your storage drives.
+
+## Related documentation
+
+- [PC Component Knowledge](./linh-kien)
+- [PC Assembly and Optimization Guide](./huong-dan)
+- [PC Builder](./build-pc)
