@@ -544,5 +544,517 @@
   "homepage.python.title": {
     "message": "Learn Python by Doing 🐍",
     "description": "Homepage Python section heading"
+  },
+  "pcBuilder.actions.buy": {
+    "message": "View retailer / Buy",
+    "description": "Link to the retailer page of the selected component"
+  },
+  "pcBuilder.actions.export": {
+    "message": "↓ Export JSON file",
+    "description": "Button that downloads the current build as a JSON file"
+  },
+  "pcBuilder.actions.noBuyLink": {
+    "message": "No purchase link yet",
+    "description": "Shown when a component has no retailer link"
+  },
+  "pcBuilder.actions.remove": {
+    "message": "Remove component",
+    "description": "Button that removes the selected component from the build"
+  },
+  "pcBuilder.actions.reset": {
+    "message": "Clear build",
+    "description": "Button that clears the whole build configuration"
+  },
+  "pcBuilder.actions.share": {
+    "message": "↗ Share build",
+    "description": "Button that copies a shareable link of the current build"
+  },
+  "pcBuilder.biosNote.biosVersion1314": {
+    "message": "Check the BIOS version for 13th/14th Gen CPUs.",
+    "description": "Motherboard BIOS note: 13th/14th Gen CPUs"
+  },
+  "pcBuilder.biosNote.newerCpu": {
+    "message": "Check the BIOS before installing a newer-generation CPU.",
+    "description": "Motherboard BIOS note: newer CPU generation"
+  },
+  "pcBuilder.biosNote.vendorSupportList": {
+    "message": "Some CPUs may need a specific BIOS version; check the vendor CPU Support List.",
+    "description": "Motherboard BIOS note: check the vendor CPU support list"
+  },
+  "pcBuilder.card.notSelected": {
+    "message": "Not selected",
+    "description": "Status of a component category without a selected component"
+  },
+  "pcBuilder.card.required": {
+    "message": "REQUIRED",
+    "description": "Badge on component categories that are required to complete a build"
+  },
+  "pcBuilder.card.selected": {
+    "message": "✓ Selected",
+    "description": "Status of a component category that has a component selected"
+  },
+  "pcBuilder.category.case.label": {
+    "message": "PC Case",
+    "description": "PC Builder category label: PC case"
+  },
+  "pcBuilder.category.case.subtitle": {
+    "message": "Chassis",
+    "description": "PC Builder category subtitle: PC case"
+  },
+  "pcBuilder.category.caseFan.label": {
+    "message": "Case Fans",
+    "description": "PC Builder category label: case fans"
+  },
+  "pcBuilder.category.caseFan.subtitle": {
+    "message": "Cooling",
+    "description": "PC Builder category subtitle: case fans"
+  },
+  "pcBuilder.category.cooler.label": {
+    "message": "CPU Cooler",
+    "description": "PC Builder category label: CPU cooler"
+  },
+  "pcBuilder.category.cooler.subtitle": {
+    "message": "Air / Liquid Cooling",
+    "description": "PC Builder category subtitle: CPU cooler"
+  },
+  "pcBuilder.category.cpu.label": {
+    "message": "CPU",
+    "description": "PC Builder category label: CPU"
+  },
+  "pcBuilder.category.cpu.subtitle": {
+    "message": "Processor",
+    "description": "PC Builder category subtitle: CPU"
+  },
+  "pcBuilder.category.gpu.label": {
+    "message": "Graphics Card",
+    "description": "PC Builder category label: GPU"
+  },
+  "pcBuilder.category.gpu.subtitle": {
+    "message": "GPU",
+    "description": "PC Builder category subtitle: GPU"
+  },
+  "pcBuilder.category.motherboard.label": {
+    "message": "Motherboard",
+    "description": "PC Builder category label: motherboard"
+  },
+  "pcBuilder.category.motherboard.subtitle": {
+    "message": "Mainboard",
+    "description": "PC Builder category subtitle: motherboard"
+  },
+  "pcBuilder.category.psu.label": {
+    "message": "Power Supply",
+    "description": "PC Builder category label: PSU"
+  },
+  "pcBuilder.category.psu.subtitle": {
+    "message": "PSU",
+    "description": "PC Builder category subtitle: PSU"
+  },
+  "pcBuilder.category.ram.label": {
+    "message": "Memory",
+    "description": "PC Builder category label: RAM"
+  },
+  "pcBuilder.category.ram.subtitle": {
+    "message": "RAM",
+    "description": "PC Builder category subtitle: RAM"
+  },
+  "pcBuilder.category.storage.label": {
+    "message": "Storage Drive",
+    "description": "PC Builder category label: storage"
+  },
+  "pcBuilder.category.storage.subtitle": {
+    "message": "SSD / HDD",
+    "description": "PC Builder category subtitle: storage"
+  },
+  "pcBuilder.combobox.clearSearch": {
+    "message": "Clear search",
+    "description": "ARIA label of the clear-search button inside the component combobox"
+  },
+  "pcBuilder.combobox.clearSelection": {
+    "message": "Clear selection",
+    "description": "Button in the component combobox that clears the selected component"
+  },
+  "pcBuilder.combobox.empty": {
+    "message": "No results for \"{query}\" in {label}",
+    "description": "Empty state of the component combobox for a search query"
+  },
+  "pcBuilder.combobox.incompatible": {
+    "message": "Incompatible",
+    "description": "Badge shown on combobox options that are incompatible with the current build"
+  },
+  "pcBuilder.combobox.limit": {
+    "message": "Showing 80 of {total} — type more to narrow down",
+    "description": "Footer of the component combobox when the result list is truncated"
+  },
+  "pcBuilder.combobox.searchAria": {
+    "message": "Search {label}",
+    "description": "ARIA label of the search input inside the component combobox"
+  },
+  "pcBuilder.combobox.searchPlaceholder": {
+    "message": "Search {label}...",
+    "description": "Search input placeholder inside the component combobox"
+  },
+  "pcBuilder.combobox.select": {
+    "message": "Select {label}",
+    "description": "Placeholder of the component combobox; {label} is the component category"
+  },
+  "pcBuilder.compat.checkTitle": {
+    "message": "✓ Compatibility check",
+    "description": "Compatibility panel heading when there are no issues"
+  },
+  "pcBuilder.compat.errors": {
+    "message": "⚠ {count} compatibility errors",
+    "description": "Compatibility panel heading with the number of errors"
+  },
+  "pcBuilder.compat.noIssues": {
+    "message": "No issues found with the selected components.",
+    "description": "Compatibility panel text when the build has no issues"
+  },
+  "pcBuilder.compat.warnings": {
+    "message": "! {count} warnings",
+    "description": "Compatibility panel heading with the number of warnings"
+  },
+  "pcBuilder.disclaimer": {
+    "message": "Prices are for reference only. Check stock, pricing and actual specifications with the retailer before buying.",
+    "description": "Price disclaimer under the build summary"
+  },
+  "pcBuilder.filter.all": {
+    "message": "All",
+    "description": "Category filter tab that shows every component category"
+  },
+  "pcBuilder.filter.allPlatforms": {
+    "message": "All platforms",
+    "description": "Platform filter option that shows every platform"
+  },
+  "pcBuilder.filter.compatibleOnly": {
+    "message": "Show compatible components only",
+    "description": "Checkbox label that filters out incompatible components"
+  },
+  "pcBuilder.filter.marketAria": {
+    "message": "Price market",
+    "description": "ARIA label of the price market selector"
+  },
+  "pcBuilder.filter.platformAria": {
+    "message": "Platform",
+    "description": "ARIA label of the platform filter"
+  },
+  "pcBuilder.hero.description": {
+    "message": "Design your own PC. Pick components, check compatibility, compare prices and find where to buy — all in one interface.",
+    "description": "PC Builder hero introduction"
+  },
+  "pcBuilder.issue.biosVerification.title": {
+    "message": "BIOS verification required",
+    "description": "Compatibility warning title: motherboard BIOS needs checking"
+  },
+  "pcBuilder.issue.boardCaseFormFactor.detail": {
+    "message": "The case does not support the {formFactor} form factor.",
+    "description": "Compatibility error detail: unsupported motherboard form factor"
+  },
+  "pcBuilder.issue.boardCaseFormFactor.title": {
+    "message": "Motherboard does not fit the case",
+    "description": "Compatibility error title: case does not support the motherboard form factor"
+  },
+  "pcBuilder.issue.coolerCapacity.detail": {
+    "message": "The declared cooling capacity of {coolerCapacity}W is lower than the CPU TDP of {cpuTdp}W.",
+    "description": "Compatibility warning detail: cooler capacity below CPU TDP"
+  },
+  "pcBuilder.issue.coolerCapacity.title": {
+    "message": "Cooler may not be sufficient",
+    "description": "Compatibility warning title: cooler capacity below CPU TDP"
+  },
+  "pcBuilder.issue.coolerHeight.detail": {
+    "message": "The cooler is {coolerHeight}mm tall, while the case supports {maxCoolerHeight}mm.",
+    "description": "Compatibility error detail: cooler height clearance"
+  },
+  "pcBuilder.issue.coolerHeight.title": {
+    "message": "Air cooler is too tall for the case",
+    "description": "Compatibility error title: air cooler height exceeds case clearance"
+  },
+  "pcBuilder.issue.coolerSocket.detail": {
+    "message": "The cooler has no mounting kit for {cpuSocket}.",
+    "description": "Compatibility error detail: cooler socket mismatch"
+  },
+  "pcBuilder.issue.coolerSocket.title": {
+    "message": "Cooler does not support the CPU socket",
+    "description": "Compatibility error title: cooler socket not supported"
+  },
+  "pcBuilder.issue.cpuBoardSocket.detail": {
+    "message": "The CPU uses {cpuSocket} while the motherboard uses {boardSocket}. They cannot be used together.",
+    "description": "Compatibility error detail: socket mismatch"
+  },
+  "pcBuilder.issue.cpuBoardSocket.title": {
+    "message": "CPU and motherboard use different sockets",
+    "description": "Compatibility error title: CPU socket and motherboard socket differ"
+  },
+  "pcBuilder.issue.cpuMemoryPlatform.detail": {
+    "message": "The CPU declares {cpuMemory} but the motherboard uses {boardMemory}.",
+    "description": "Compatibility error detail: memory type mismatch with CPU"
+  },
+  "pcBuilder.issue.cpuMemoryPlatform.title": {
+    "message": "Memory type does not match the CPU platform",
+    "description": "Compatibility error title: motherboard memory type unsupported by the CPU"
+  },
+  "pcBuilder.issue.gpuLength.detail": {
+    "message": "The GPU is {gpuLength}mm long, while the case supports up to {maxGpuLength}mm.",
+    "description": "Compatibility error detail: GPU length clearance"
+  },
+  "pcBuilder.issue.gpuLength.title": {
+    "message": "GPU is too long for the case",
+    "description": "Compatibility error title: GPU length exceeds case clearance"
+  },
+  "pcBuilder.issue.psuCaseFormFactor.detail": {
+    "message": "The case does not support a {psuFormFactor} PSU.",
+    "description": "Compatibility error detail: PSU form factor not supported"
+  },
+  "pcBuilder.issue.psuCaseFormFactor.title": {
+    "message": "PSU does not fit the case",
+    "description": "Compatibility error title: PSU form factor not supported by the case"
+  },
+  "pcBuilder.issue.psuConnectors.detail": {
+    "message": "The GPU needs {gpuConnectors}; the PSU catalog does not list all of the matching connectors.",
+    "description": "Compatibility error detail: missing GPU power connectors"
+  },
+  "pcBuilder.issue.psuConnectors.title": {
+    "message": "PSU is missing GPU power connectors",
+    "description": "Compatibility error title: PSU lacks connectors required by the GPU"
+  },
+  "pcBuilder.issue.psuHeadroom.detail": {
+    "message": "Estimated load is about {estimatedWattage}W; check the GPU vendor PSU recommendation and transient power behaviour.",
+    "description": "Compatibility warning detail: estimated system load"
+  },
+  "pcBuilder.issue.psuHeadroom.title": {
+    "message": "PSU may lack headroom",
+    "description": "Compatibility warning title: PSU wattage may be too low"
+  },
+  "pcBuilder.issue.psuQuality.detail": {
+    "message": "The current PSU tier is \"{psuTier}\". Cross-check reviews and the PSU Tier List before buying.",
+    "description": "Compatibility warning detail: PSU quality tier"
+  },
+  "pcBuilder.issue.psuQuality.title": {
+    "message": "Check PSU quality",
+    "description": "Compatibility warning title: PSU tier needs to be verified"
+  },
+  "pcBuilder.issue.radiatorSize.detail": {
+    "message": "No {radiatorSize}mm radiator is listed as supported by the case.",
+    "description": "Compatibility error detail: radiator size not supported"
+  },
+  "pcBuilder.issue.radiatorSize.title": {
+    "message": "Case does not support the selected radiator",
+    "description": "Compatibility error title: radiator size not supported by the case"
+  },
+  "pcBuilder.issue.ramGeneration.detail": {
+    "message": "The motherboard supports {boardMemory}, while the selected RAM is {ramMemory}.",
+    "description": "Compatibility error detail: RAM generation mismatch"
+  },
+  "pcBuilder.issue.ramGeneration.title": {
+    "message": "Wrong RAM generation",
+    "description": "Compatibility error title: RAM generation differs from the motherboard"
+  },
+  "pcBuilder.issue.supportedGeneration.detail": {
+    "message": "{chipset} does not list {generation} in its supported data. Check the vendor CPU Support List and BIOS.",
+    "description": "Compatibility error detail: CPU generation not listed"
+  },
+  "pcBuilder.issue.supportedGeneration.title": {
+    "message": "Motherboard has not confirmed support for this CPU generation",
+    "description": "Compatibility error title: CPU generation not listed for the motherboard"
+  },
+  "pcBuilder.market.intl": {
+    "message": "🌎 International · USD",
+    "description": "Price market option: international reference prices in USD"
+  },
+  "pcBuilder.market.vn": {
+    "message": "🇻🇳 Vietnam · VND",
+    "description": "Price market option: Vietnam reference prices in VND"
+  },
+  "pcBuilder.noResults.categoryTitle": {
+    "message": "No results in \"{category}\"",
+    "description": "Empty state of one component category while searching"
+  },
+  "pcBuilder.noResults.globalHint": {
+    "message": "Tip: try a shorter keyword, or check the compatibility / platform filters.",
+    "description": "Hint shown in the global empty state"
+  },
+  "pcBuilder.noResults.globalTitle": {
+    "message": "No components match \"{query}\".",
+    "description": "Global empty state when a search matches no component at all"
+  },
+  "pcBuilder.noResults.resultsIn": {
+    "message": "Results found in:",
+    "description": "Label listing the categories that do contain search results"
+  },
+  "pcBuilder.page.description": {
+    "message": "Interactive PC build configurator",
+    "description": "Build PC page meta description"
+  },
+  "pcBuilder.page.title": {
+    "message": "PC Builder",
+    "description": "Build PC page title"
+  },
+  "pcBuilder.price.manualInputAria": {
+    "message": "Custom price for {label}",
+    "description": "ARIA label of the custom price input"
+  },
+  "pcBuilder.price.manualToggle": {
+    "message": "Edit price",
+    "description": "Checkbox label that enables a custom price for the component"
+  },
+  "pcBuilder.price.none": {
+    "message": "No price yet",
+    "description": "Shown when the selected component has no reference price"
+  },
+  "pcBuilder.price.unit": {
+    "message": "Unit price",
+    "description": "Label of the unit price of the selected component"
+  },
+  "pcBuilder.quantity.aria": {
+    "message": "Quantity: {label}",
+    "description": "ARIA label of the quantity number input"
+  },
+  "pcBuilder.quantity.decrease": {
+    "message": "Decrease quantity",
+    "description": "ARIA label of the decrease-quantity button"
+  },
+  "pcBuilder.quantity.increase": {
+    "message": "Increase quantity",
+    "description": "ARIA label of the increase-quantity button"
+  },
+  "pcBuilder.quantity.label": {
+    "message": "Quantity",
+    "description": "Label of the component quantity control"
+  },
+  "pcBuilder.quickPick.label": {
+    "message": "Quick results:",
+    "description": "Label of the quick-pick row shown while searching"
+  },
+  "pcBuilder.quickPick.more": {
+    "message": "+{count} more in the list",
+    "description": "Quick-pick hint showing how many more results are available"
+  },
+  "pcBuilder.reset.confirm": {
+    "message": "Are you sure you want to clear the entire build?",
+    "description": "Confirmation dialog before clearing the build"
+  },
+  "pcBuilder.search.aria": {
+    "message": "Search components",
+    "description": "ARIA label of the main search input"
+  },
+  "pcBuilder.search.clear": {
+    "message": "Clear search",
+    "description": "ARIA label of the clear-search button"
+  },
+  "pcBuilder.search.clearTitle": {
+    "message": "Clear search (Esc)",
+    "description": "Tooltip of the clear-search button"
+  },
+  "pcBuilder.search.found": {
+    "message": "Found {count} components",
+    "description": "Search status: number of matching components"
+  },
+  "pcBuilder.search.foundMeta": {
+    "message": "for \"{query}\" · in {groups} groups",
+    "description": "Search status detail: query and number of categories with matches"
+  },
+  "pcBuilder.search.none": {
+    "message": "No components found",
+    "description": "Search status when nothing matches"
+  },
+  "pcBuilder.search.noneMeta": {
+    "message": "for \"{query}\". Try: RTX, B650, DDR5, 750W, LGA1700...",
+    "description": "Search status hint with example keywords"
+  },
+  "pcBuilder.search.placeholder": {
+    "message": "Search CPU, GPU, RAM... (press \"/\" to focus)",
+    "description": "Main search input placeholder in the PC Builder"
+  },
+  "pcBuilder.section.description": {
+    "message": "Pick each part to complete your PC build.",
+    "description": "Description of the component selection section"
+  },
+  "pcBuilder.section.progress": {
+    "message": "{count} / 9 selected",
+    "description": "Progress counter of selected component categories"
+  },
+  "pcBuilder.section.title": {
+    "message": "Select components",
+    "description": "Heading of the component selection section"
+  },
+  "pcBuilder.share.copied": {
+    "message": "Build link copied to clipboard!",
+    "description": "Alert shown after the share link is copied"
+  },
+  "pcBuilder.share.prompt": {
+    "message": "Copy this build link:",
+    "description": "Prompt title used to show the share link when the clipboard is unavailable"
+  },
+  "pcBuilder.spec.tier": {
+    "message": "{tier}",
+    "description": "Component spec tag for the hardware tier (the localized tier label is passed as {tier})"
+  },
+  "pcBuilder.summary.empty": {
+    "message": "No components yet. Start by selecting components on the left.",
+    "description": "Empty state of the build summary"
+  },
+  "pcBuilder.summary.groups": {
+    "message": "Component groups",
+    "description": "Summary statistic: number of component categories selected"
+  },
+  "pcBuilder.summary.intlReference": {
+    "message": "International reference price",
+    "description": "Caption under the total when the international (USD) market is selected"
+  },
+  "pcBuilder.summary.items": {
+    "message": "{count} items",
+    "description": "Summary statistic value: total number of items"
+  },
+  "pcBuilder.summary.partsTitle": {
+    "message": "Build list",
+    "description": "Heading of the list of selected components in the summary"
+  },
+  "pcBuilder.summary.qtyShort": {
+    "message": "Qty: {count}",
+    "description": "Short quantity label next to a component in the summary list"
+  },
+  "pcBuilder.summary.quantity": {
+    "message": "Total quantity",
+    "description": "Summary statistic: total quantity of components"
+  },
+  "pcBuilder.summary.title": {
+    "message": "Your build",
+    "description": "Heading of the build summary panel"
+  },
+  "pcBuilder.summary.totalLabel": {
+    "message": "ESTIMATED TOTAL",
+    "description": "Label of the estimated total price"
+  },
+  "pcBuilder.summary.vnReference": {
+    "message": "Vietnam reference price",
+    "description": "Caption under the total when the Vietnam (VND) market is selected"
+  },
+  "pcBuilder.summary.wattage": {
+    "message": "Estimated wattage",
+    "description": "Summary statistic: estimated power draw"
+  },
+  "pcBuilder.tier.flagship": {
+    "message": "Reference tier: flagship",
+    "description": "Hardware tier label: flagship"
+  },
+  "pcBuilder.tier.highEnd": {
+    "message": "Reference tier: high-end",
+    "description": "Hardware tier label: high-end"
+  },
+  "pcBuilder.tier.mainstream": {
+    "message": "Reference tier: mainstream",
+    "description": "Hardware tier label: mainstream"
+  },
+  "pcBuilder.tier.upperHighEnd": {
+    "message": "Reference tier: upper high-end",
+    "description": "Hardware tier label: upper high-end"
+  },
+  "pcBuilder.tier.upperMidRange": {
+    "message": "Reference tier: upper mid-range",
+    "description": "Hardware tier label: upper mid-range"
+  },
+  "pcBuilder.tier.verifyDatabase": {
+    "message": "Tier to verify against the database",
+    "description": "Hardware tier label: PSU tier needs checking against the database"
   }
 }

@@ -1,6 +1,8 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
+import {translate} from '@docusaurus/Translate';
 import styles from './PCBuilder.module.css';
 import {hardwareCatalog} from '../../data/hardware/catalog';
+import {localizeTier} from '../../utils/hardwareLabels';
 import type {
   Catalog,
   PartCategory,
@@ -19,23 +21,45 @@ type Props = {
   catalog?: Catalog;
 };
 
-const rows: {
+type RowDef = {
   key: PartCategory;
   label: string;
   subtitle: string;
   icon: string;
   required: boolean;
+};
+
+// Category labels are resolved through the active locale at render time
+// (`getRows()`), keeping the component tree exactly the same.
+const rowDefs: {
+  key: PartCategory;
+  labelId: string;
+  labelMessage: string;
+  subtitleId: string;
+  subtitleMessage: string;
+  icon: string;
+  required: boolean;
 }[] = [
-  {key: 'cpu', label: 'Bộ vi xử lý', subtitle: 'CPU / Processor', icon: '/img/icons/cpu.svg', required: true},
-  {key: 'motherboard', label: 'Bo mạch chủ', subtitle: 'Motherboard', icon: '/img/icons/motherboard.svg', required: true},
-  {key: 'ram', label: 'Bộ nhớ RAM', subtitle: 'Memory', icon: '/img/icons/ram.svg', required: true},
-  {key: 'gpu', label: 'Card đồ họa', subtitle: 'Graphics Card', icon: '/img/icons/gpu.svg', required: false},
-  {key: 'storage', label: 'Ổ cứng', subtitle: 'Storage / SSD / HDD', icon: '/img/icons/storage.svg', required: true},
-  {key: 'psu', label: 'Nguồn máy tính', subtitle: 'Power Supply', icon: '/img/icons/psu.svg', required: true},
-  {key: 'cooler', label: 'Tản nhiệt CPU', subtitle: 'CPU Cooler', icon: '/img/icons/cooler.svg', required: true},
-  {key: 'case', label: 'Vỏ máy tính', subtitle: 'PC Case', icon: '/img/icons/pc-case.svg', required: true},
-  {key: 'caseFan', label: 'Quạt tản nhiệt', subtitle: 'Case Fans', icon: '/img/icons/case-fans.svg', required: false},
+  {key: 'cpu', labelId: 'pcBuilder.category.cpu.label', labelMessage: 'Bộ vi xử lý', subtitleId: 'pcBuilder.category.cpu.subtitle', subtitleMessage: 'CPU / Processor', icon: '/img/icons/cpu.svg', required: true},
+  {key: 'motherboard', labelId: 'pcBuilder.category.motherboard.label', labelMessage: 'Bo mạch chủ', subtitleId: 'pcBuilder.category.motherboard.subtitle', subtitleMessage: 'Motherboard', icon: '/img/icons/motherboard.svg', required: true},
+  {key: 'ram', labelId: 'pcBuilder.category.ram.label', labelMessage: 'Bộ nhớ RAM', subtitleId: 'pcBuilder.category.ram.subtitle', subtitleMessage: 'Memory', icon: '/img/icons/ram.svg', required: true},
+  {key: 'gpu', labelId: 'pcBuilder.category.gpu.label', labelMessage: 'Card đồ họa', subtitleId: 'pcBuilder.category.gpu.subtitle', subtitleMessage: 'Graphics Card', icon: '/img/icons/gpu.svg', required: false},
+  {key: 'storage', labelId: 'pcBuilder.category.storage.label', labelMessage: 'Ổ cứng', subtitleId: 'pcBuilder.category.storage.subtitle', subtitleMessage: 'Storage / SSD / HDD', icon: '/img/icons/storage.svg', required: true},
+  {key: 'psu', labelId: 'pcBuilder.category.psu.label', labelMessage: 'Nguồn máy tính', subtitleId: 'pcBuilder.category.psu.subtitle', subtitleMessage: 'Power Supply', icon: '/img/icons/psu.svg', required: true},
+  {key: 'cooler', labelId: 'pcBuilder.category.cooler.label', labelMessage: 'Tản nhiệt CPU', subtitleId: 'pcBuilder.category.cooler.subtitle', subtitleMessage: 'CPU Cooler', icon: '/img/icons/cooler.svg', required: true},
+  {key: 'case', labelId: 'pcBuilder.category.case.label', labelMessage: 'Vỏ máy tính', subtitleId: 'pcBuilder.category.case.subtitle', subtitleMessage: 'PC Case', icon: '/img/icons/pc-case.svg', required: true},
+  {key: 'caseFan', labelId: 'pcBuilder.category.caseFan.label', labelMessage: 'Quạt tản nhiệt', subtitleId: 'pcBuilder.category.caseFan.subtitle', subtitleMessage: 'Case Fans', icon: '/img/icons/case-fans.svg', required: false},
 ];
+
+function getRows(): RowDef[] {
+  return rowDefs.map(row => ({
+    key: row.key,
+    label: translate({id: row.labelId, message: row.labelMessage}),
+    subtitle: translate({id: row.subtitleId, message: row.subtitleMessage}),
+    icon: row.icon,
+    required: row.required,
+  }));
+}
 
 const money = (value: number, market: PriceMarket) =>
   new Intl.NumberFormat(market === 'VN' ? 'vi-VN' : 'en-US', {
@@ -65,7 +89,12 @@ const getSpecs = (part: any): string[] => {
     part.speedMhz ? `${part.speedMhz}MHz` : undefined,
     part.vramGb ? `${part.vramGb}GB VRAM` : undefined,
     part.wattageW ? `${part.wattageW}W` : undefined,
-    part.tier ? `Tier ${part.tier}` : undefined,
+    part.tier
+      ? translate(
+          {id: 'pcBuilder.spec.tier', message: 'Tier {tier}'},
+          {tier: localizeTier(part.tier) ?? part.tier},
+        )
+      : undefined,
     part.kind,
     part.formFactor,
     part.generation,
@@ -300,7 +329,11 @@ function PartCombobox({
           </span>
         ) : (
           <span className={styles.comboboxPlaceholder}>
-            ＋ Chọn {label}
+            ＋{' '}
+            {translate(
+              {id: 'pcBuilder.combobox.select', message: 'Chọn {label}'},
+              {label},
+            )}
           </span>
         )}
         <span className={styles.comboboxArrow} aria-hidden="true">
@@ -322,8 +355,17 @@ function PartCombobox({
                 setQuery(e.target.value);
                 setActiveIdx(0);
               }}
-              placeholder={`Tìm trong ${label}...`}
-              aria-label={`Tìm ${label}`}
+              placeholder={translate(
+                {
+                  id: 'pcBuilder.combobox.searchPlaceholder',
+                  message: 'Tìm trong {label}...',
+                },
+                {label},
+              )}
+              aria-label={translate(
+                {id: 'pcBuilder.combobox.searchAria', message: 'Tìm {label}'},
+                {label},
+              )}
             />
             {query && (
               <button
@@ -333,7 +375,10 @@ function PartCombobox({
                   setQuery('');
                   inputRef.current?.focus();
                 }}
-                aria-label="Xóa tìm kiếm"
+                aria-label={translate({
+                  id: 'pcBuilder.combobox.clearSearch',
+                  message: 'Xóa tìm kiếm',
+                })}
               >
                 ×
               </button>
@@ -343,7 +388,13 @@ function PartCombobox({
           <div className={styles.comboboxList} role="listbox" ref={listRef}>
             {filtered.length === 0 ? (
               <div className={styles.comboboxEmpty}>
-                Không tìm thấy "{query}" trong {label}
+                {translate(
+                  {
+                    id: 'pcBuilder.combobox.empty',
+                    message: 'Không tìm thấy "{query}" trong {label}',
+                  },
+                  {query, label},
+                )}
               </div>
             ) : (
               filtered.slice(0, 80).map((part, idx) => {
@@ -384,7 +435,10 @@ function PartCombobox({
                       {part.vramGb && <span>{part.vramGb}GB VRAM</span>}
                       {!compatible && (
                         <span className={styles.comboboxItemDisabled}>
-                          Không tương thích
+                          {translate({
+                            id: 'pcBuilder.combobox.incompatible',
+                            message: 'Không tương thích',
+                          })}
                         </span>
                       )}
                     </span>
@@ -396,7 +450,13 @@ function PartCombobox({
 
           {filtered.length > 80 && (
             <div className={styles.comboboxFooter}>
-              Hiển thị 80 / {filtered.length} — gõ thêm để thu hẹp
+              {translate(
+                {
+                  id: 'pcBuilder.combobox.limit',
+                  message: 'Hiển thị 80 / {total} — gõ thêm để thu hẹp',
+                },
+                {total: filtered.length},
+              )}
             </div>
           )}
 
@@ -410,7 +470,11 @@ function PartCombobox({
                   setOpen(false);
                 }}
               >
-                ✕ Bỏ chọn
+                ✕{' '}
+                {translate({
+                  id: 'pcBuilder.combobox.clearSelection',
+                  message: 'Bỏ chọn',
+                })}
               </button>
             </div>
           )}
@@ -435,6 +499,8 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
   const [market, setMarket] = useState<PriceMarket>('VN');
   const [showOnlyCompatible, setShowOnlyCompatible] = useState(true);
   const [activeCategory, setActiveCategory] = useState<PartCategory | 'all'>('all');
+
+  const rows = useMemo(getRows, []);
 
   const issues = useMemo(
     () => checkCompatibility(catalog, selection),
@@ -592,9 +658,20 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
     const url = `${window.location.origin}${window.location.pathname}#build=${encoded}`;
     try {
       await navigator.clipboard.writeText(url);
-      alert('Đã sao chép link cấu hình!');
+      alert(
+        translate({
+          id: 'pcBuilder.share.copied',
+          message: 'Đã sao chép link cấu hình!',
+        }),
+      );
     } catch {
-      window.prompt('Sao chép link cấu hình:', url);
+      window.prompt(
+        translate({
+          id: 'pcBuilder.share.prompt',
+          message: 'Sao chép link cấu hình:',
+        }),
+        url,
+      );
     }
   };
 
@@ -671,7 +748,15 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
   }, [selection, manualPrices, useManualPrice, quantities, market]);
 
   const resetBuild = () => {
-    if (!window.confirm('Bạn có chắc muốn xóa toàn bộ cấu hình?')) return;
+    if (
+      !window.confirm(
+        translate({
+          id: 'pcBuilder.reset.confirm',
+          message: 'Bạn có chắc muốn xóa toàn bộ cấu hình?',
+        }),
+      )
+    )
+      return;
     setSelection({});
     setManualPrices({});
     setUseManualPrice({});
@@ -691,8 +776,11 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
             BUILD YOUR PC<span>.</span>
           </h1>
           <p>
-            Tự thiết kế bộ PC của bạn. Chọn linh kiện, kiểm tra tương thích,
-            xem giá và tìm nơi mua chỉ trong một giao diện.
+            {translate({
+              id: 'pcBuilder.hero.description',
+              message:
+                'Tự thiết kế bộ PC của bạn. Chọn linh kiện, kiểm tra tương thích, xem giá và tìm nơi mua chỉ trong một giao diện.',
+            })}
           </p>
           <div className={styles.heroTags}>
             <span>AMD + Intel</span>
@@ -714,8 +802,14 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
             ref={searchRef}
             value={search}
             onChange={event => setSearch(event.target.value)}
-            placeholder='Tìm CPU, GPU, RAM... (nhấn "/" để focus)'
-            aria-label="Tìm linh kiện"
+            placeholder={translate({
+              id: 'pcBuilder.search.placeholder',
+              message: 'Tìm CPU, GPU, RAM... (nhấn "/" để focus)',
+            })}
+            aria-label={translate({
+              id: 'pcBuilder.search.aria',
+              message: 'Tìm linh kiện',
+            })}
           />
           {isSearching && searchIndex && searchIndex.totalCount > 0 && (
             <span className={styles.searchCount}>
@@ -729,8 +823,14 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                 setSearch('');
                 searchRef.current?.focus();
               }}
-              aria-label="Xóa tìm kiếm"
-              title="Xóa tìm kiếm (Esc)"
+              aria-label={translate({
+                id: 'pcBuilder.search.clear',
+                message: 'Xóa tìm kiếm',
+              })}
+              title={translate({
+                id: 'pcBuilder.search.clearTitle',
+                message: 'Xóa tìm kiếm (Esc)',
+              })}
             >
               ×
             </button>
@@ -740,9 +840,17 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
         <select
           value={platform}
           onChange={event => setPlatform(event.target.value as any)}
-          aria-label="Nền tảng"
+          aria-label={translate({
+            id: 'pcBuilder.filter.platformAria',
+            message: 'Nền tảng',
+          })}
         >
-          <option value="all">Tất cả nền tảng</option>
+          <option value="all">
+            {translate({
+              id: 'pcBuilder.filter.allPlatforms',
+              message: 'Tất cả nền tảng',
+            })}
+          </option>
           <option value="AMD">AMD</option>
           <option value="Intel">Intel</option>
         </select>
@@ -750,10 +858,23 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
         <select
           value={market}
           onChange={event => setMarket(event.target.value as PriceMarket)}
-          aria-label="Thị trường giá"
+          aria-label={translate({
+            id: 'pcBuilder.filter.marketAria',
+            message: 'Thị trường giá',
+          })}
         >
-          <option value="VN">🇻🇳 Việt Nam · VND</option>
-          <option value="INTL">🌎 Quốc tế · USD</option>
+          <option value="VN">
+            {translate({
+              id: 'pcBuilder.market.vn',
+              message: '🇻🇳 Việt Nam · VND',
+            })}
+          </option>
+          <option value="INTL">
+            {translate({
+              id: 'pcBuilder.market.intl',
+              message: '🌎 Quốc tế · USD',
+            })}
+          </option>
         </select>
       </section>
 
@@ -765,17 +886,45 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
         >
           {searchIndex.totalCount > 0 ? (
             <>
-              <strong>Tìm thấy {searchIndex.totalCount} linh kiện</strong>
+              <strong>
+                {translate(
+                  {
+                    id: 'pcBuilder.search.found',
+                    message: 'Tìm thấy {count} linh kiện',
+                  },
+                  {count: searchIndex.totalCount},
+                )}
+              </strong>
               <span>
-                cho "{search}" · trong {searchIndex.categoriesWithMatches.length}{' '}
-                nhóm
+                {translate(
+                  {
+                    id: 'pcBuilder.search.foundMeta',
+                    message: 'cho "{query}" · trong {groups} nhóm',
+                  },
+                  {
+                    query: search,
+                    groups: searchIndex.categoriesWithMatches.length,
+                  },
+                )}
               </span>
             </>
           ) : (
             <>
-              <strong>Không tìm thấy linh kiện nào</strong>
+              <strong>
+                {translate({
+                  id: 'pcBuilder.search.none',
+                  message: 'Không tìm thấy linh kiện nào',
+                })}
+              </strong>
               <span>
-                cho "{search}". Thử: RTX, B650, DDR5, 750W, LGA1700...
+                {translate(
+                  {
+                    id: 'pcBuilder.search.noneMeta',
+                    message:
+                      'cho "{query}". Thử: RTX, B650, DDR5, 750W, LGA1700...',
+                  },
+                  {query: search},
+                )}
               </span>
             </>
           )}
@@ -787,11 +936,25 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
           <div className={styles.sectionHeading}>
             <div>
               <span className={styles.sectionEyebrow}>YOUR COMPONENTS</span>
-              <h2>Chọn linh kiện</h2>
-              <p>Chọn từng thành phần để hoàn thiện cấu hình máy tính.</p>
+              <h2>
+                {translate({
+                  id: 'pcBuilder.section.title',
+                  message: 'Chọn linh kiện',
+                })}
+              </h2>
+              <p>
+                {translate({
+                  id: 'pcBuilder.section.description',
+                  message:
+                    'Chọn từng thành phần để hoàn thiện cấu hình máy tính.',
+                })}
+              </p>
             </div>
             <span className={styles.progress}>
-              {selectedCount} / 9 đã chọn
+              {translate(
+                {id: 'pcBuilder.section.progress', message: '{count} / 9 đã chọn'},
+                {count: selectedCount},
+              )}
             </span>
           </div>
 
@@ -801,7 +964,7 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
               className={activeCategory === 'all' ? styles.filterActive : ''}
               onClick={() => setActiveCategory('all')}
             >
-              Tất cả
+              {translate({id: 'pcBuilder.filter.all', message: 'Tất cả'})}
               {isSearching && searchIndex && searchIndex.totalCount > 0 && (
                 <span className={styles.filterBadge}>
                   {searchIndex.totalCount}
@@ -841,7 +1004,10 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
               checked={showOnlyCompatible}
               onChange={event => setShowOnlyCompatible(event.target.checked)}
             />
-            Chỉ hiển thị linh kiện tương thích
+            {translate({
+              id: 'pcBuilder.filter.compatibleOnly',
+              message: 'Chỉ hiển thị linh kiện tương thích',
+            })}
           </label>
 
           <div className={styles.componentList}>
@@ -891,7 +1057,12 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                           <div className={styles.componentTitle}>
                             <h3>{row.label}</h3>
                             {row.required && (
-                              <span className={styles.required}>BẮT BUỘC</span>
+                              <span className={styles.required}>
+                                {translate({
+                                  id: 'pcBuilder.card.required',
+                                  message: 'BẮT BUỘC',
+                                })}
+                              </span>
                             )}
                           </div>
                           <span className={styles.componentSubtitle}>
@@ -904,7 +1075,15 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                           selected ? styles.statusSelected : styles.statusEmpty
                         }
                       >
-                        {selected ? '✓ Đã chọn' : 'Chưa chọn'}
+                        {selected
+                          ? translate({
+                              id: 'pcBuilder.card.selected',
+                              message: '✓ Đã chọn',
+                            })
+                          : translate({
+                              id: 'pcBuilder.card.notSelected',
+                              message: 'Chưa chọn',
+                            })}
                       </span>
                     </div>
 
@@ -920,7 +1099,10 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                     {isSearching && options.length > 0 && !selectionInOptions && (
                       <div className={styles.quickPick}>
                         <span className={styles.quickPickLabel}>
-                          Kết quả nhanh:
+                          {translate({
+                            id: 'pcBuilder.quickPick.label',
+                            message: 'Kết quả nhanh:',
+                          })}
                         </span>
                         {options.slice(0, 5).map((part: any) => (
                           <button
@@ -945,7 +1127,13 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                         ))}
                         {options.length > 5 && (
                           <span className={styles.quickPickMore}>
-                            +{options.length - 5} khác trong danh sách
+                            {translate(
+                              {
+                                id: 'pcBuilder.quickPick.more',
+                                message: '+{count} khác trong danh sách',
+                              },
+                              {count: options.length - 5},
+                            )}
                           </span>
                         )}
                       </div>
@@ -955,14 +1143,23 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                     {isSearching && options.length === 0 && (
                       <div className={styles.noResults}>
                         <strong>
-                          Không có kết quả trong "{row.label}"
+                          {translate(
+                            {
+                              id: 'pcBuilder.noResults.categoryTitle',
+                              message: 'Không có kết quả trong "{category}"',
+                            },
+                            {category: row.label},
+                          )}
                         </strong>
                         {searchIndex &&
                           searchIndex.categoriesWithMatches.filter(
                             k => k !== row.key,
                           ).length > 0 && (
                             <div>
-                              Có kết quả trong:{' '}
+                              {translate({
+                                id: 'pcBuilder.noResults.resultsIn',
+                                message: 'Có kết quả trong:',
+                              })}{' '}
                               {searchIndex.categoriesWithMatches
                                 .filter(k => k !== row.key)
                                 .map(k => {
@@ -1008,20 +1205,36 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                               useManualPrice[row.key] &&
                               manualPrices[row.key] !== undefined
                             )
-                              ? 'Chưa có giá'
+                              ? translate({
+                                  id: 'pcBuilder.price.none',
+                                  message: 'Chưa có giá',
+                                })
                               : money(price, market)}
                           </strong>
-                          <span>Đơn giá</span>
+                          <span>
+                            {translate({
+                              id: 'pcBuilder.price.unit',
+                              message: 'Đơn giá',
+                            })}
+                          </span>
                         </div>
 
                         <div className={styles.quantityRow}>
-                          <span>Số lượng</span>
+                          <span>
+                            {translate({
+                              id: 'pcBuilder.quantity.label',
+                              message: 'Số lượng',
+                            })}
+                          </span>
                           <div className={styles.quantityControl}>
                             <button
                               type="button"
                               onClick={() => changeQuantity(row.key, quantity - 1)}
                               disabled={quantity <= 1}
-                              aria-label="Giảm số lượng"
+                              aria-label={translate({
+                                id: 'pcBuilder.quantity.decrease',
+                                message: 'Giảm số lượng',
+                              })}
                             >
                               −
                             </button>
@@ -1036,13 +1249,22 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                                   Number(event.target.value) || 1,
                                 )
                               }
-                              aria-label={`Số lượng ${row.label}`}
+                              aria-label={translate(
+                                {
+                                  id: 'pcBuilder.quantity.aria',
+                                  message: 'Số lượng {label}',
+                                },
+                                {label: row.label},
+                              )}
                             />
                             <button
                               type="button"
                               onClick={() => changeQuantity(row.key, quantity + 1)}
                               disabled={quantity >= 99}
-                              aria-label="Tăng số lượng"
+                              aria-label={translate({
+                                id: 'pcBuilder.quantity.increase',
+                                message: 'Tăng số lượng',
+                              })}
                             >
                               +
                             </button>
@@ -1058,11 +1280,18 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              <span>↗</span> Xem nơi bán / Mua hàng
+                              <span>↗</span>{' '}
+                              {translate({
+                                id: 'pcBuilder.actions.buy',
+                                message: 'Xem nơi bán / Mua hàng',
+                              })}
                             </a>
                           ) : (
                             <span className={styles.noBuyLink}>
-                              Chưa có link mua hàng
+                              {translate({
+                                id: 'pcBuilder.actions.noBuyLink',
+                                message: 'Chưa có link mua hàng',
+                              })}
                             </span>
                           )}
 
@@ -1077,7 +1306,10 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                                 }))
                               }
                             />
-                            Sửa giá
+                            {translate({
+                              id: 'pcBuilder.price.manualToggle',
+                              message: 'Sửa giá',
+                            })}
                           </label>
 
                           {useManualPrice[row.key] && (
@@ -1093,7 +1325,13 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                                   [row.key]: Number(event.target.value),
                                 }))
                               }
-                              aria-label={`Giá tự nhập ${row.label}`}
+                              aria-label={translate(
+                                {
+                                  id: 'pcBuilder.price.manualInputAria',
+                                  message: 'Giá tự nhập {label}',
+                                },
+                                {label: row.label},
+                              )}
                             />
                           )}
 
@@ -1102,7 +1340,10 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                             className={styles.removeButton}
                             onClick={() => choose(row.key, '')}
                           >
-                            Bỏ chọn
+                            {translate({
+                              id: 'pcBuilder.actions.remove',
+                              message: 'Bỏ chọn',
+                            })}
                           </button>
                         </div>
                       </div>
@@ -1118,11 +1359,20 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
             searchIndex.totalCount === 0 && (
               <div className={styles.noResults}>
                 <strong>
-                  Không có linh kiện nào khớp với "{search}".
+                  {translate(
+                    {
+                      id: 'pcBuilder.noResults.globalTitle',
+                      message: 'Không có linh kiện nào khớp với "{query}".',
+                    },
+                    {query: search},
+                  )}
                 </strong>
                 <div>
-                  Gợi ý: thử từ khóa ngắn hơn, hoặc kiểm tra lại bộ lọc
-                  tương thích / nền tảng.
+                  {translate({
+                    id: 'pcBuilder.noResults.globalHint',
+                    message:
+                      'Gợi ý: thử từ khóa ngắn hơn, hoặc kiểm tra lại bộ lọc tương thích / nền tảng.',
+                  })}
                 </div>
               </div>
             )}
@@ -1132,38 +1382,79 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
           <div className={styles.summaryHeader}>
             <div>
               <span className={styles.sectionEyebrow}>BUILD OVERVIEW</span>
-              <h2>Cấu hình của bạn</h2>
+              <h2>
+                {translate({
+                  id: 'pcBuilder.summary.title',
+                  message: 'Cấu hình của bạn',
+                })}
+              </h2>
             </div>
             <span className={styles.summaryIcon}>▦</span>
           </div>
 
           <div className={styles.totalBox}>
-            <span>TỔNG CHI PHÍ DỰ KIẾN</span>
+            <span>
+              {translate({
+                id: 'pcBuilder.summary.totalLabel',
+                message: 'TỔNG CHI PHÍ DỰ KIẾN',
+              })}
+            </span>
             <strong>{money(total, market)}</strong>
             <small>
               {market === 'VN'
-                ? 'Giá tham khảo Việt Nam'
-                : 'International reference price'}
+                ? translate({
+                    id: 'pcBuilder.summary.vnReference',
+                    message: 'Giá tham khảo Việt Nam',
+                  })
+                : translate({
+                    id: 'pcBuilder.summary.intlReference',
+                    message: 'International reference price',
+                  })}
             </small>
           </div>
 
           <div className={styles.summaryStats}>
             <div>
-              <span>Nhóm linh kiện</span>
+              <span>
+                {translate({
+                  id: 'pcBuilder.summary.groups',
+                  message: 'Nhóm linh kiện',
+                })}
+              </span>
               <strong>{selectedCount} / 9</strong>
             </div>
             <div>
-              <span>Tổng số lượng</span>
-              <strong>{totalQuantity} món</strong>
+              <span>
+                {translate({
+                  id: 'pcBuilder.summary.quantity',
+                  message: 'Tổng số lượng',
+                })}
+              </span>
+              <strong>
+                {translate(
+                  {id: 'pcBuilder.summary.items', message: '{count} món'},
+                  {count: totalQuantity},
+                )}
+              </strong>
             </div>
             <div>
-              <span>Công suất ước tính</span>
+              <span>
+                {translate({
+                  id: 'pcBuilder.summary.wattage',
+                  message: 'Công suất ước tính',
+                })}
+              </span>
               <strong>{estimatedWattage}W</strong>
             </div>
           </div>
 
           <div className={styles.summaryParts}>
-            <h3>Danh sách cấu hình</h3>
+            <h3>
+              {translate({
+                id: 'pcBuilder.summary.partsTitle',
+                message: 'Danh sách cấu hình',
+              })}
+            </h3>
             {rows.map(row => {
               const part = selectedPart(row.key);
               if (!part) return null;
@@ -1181,7 +1472,12 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
                   />
                   <div>
                     <strong>{part.name}</strong>
-                    <small>SL: {quantities[row.key] || 1}</small>
+                    <small>
+                      {translate(
+                        {id: 'pcBuilder.summary.qtyShort', message: 'SL: {count}'},
+                        {count: quantities[row.key] || 1},
+                      )}
+                    </small>
                   </div>
                   <b>{money(price * (quantities[row.key] || 1), market)}</b>
                 </div>
@@ -1189,7 +1485,11 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
             })}
             {selectedCount === 0 && (
               <p className={styles.emptySummary}>
-                Chưa có linh kiện. Hãy bắt đầu chọn linh kiện bên trái.
+                {translate({
+                  id: 'pcBuilder.summary.empty',
+                  message:
+                    'Chưa có linh kiện. Hãy bắt đầu chọn linh kiện bên trái.',
+                })}
               </p>
             )}
           </div>
@@ -1197,14 +1497,35 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
           <div className={styles.compatibilityBox}>
             <h3>
               {errors.length > 0
-                ? `⚠ ${errors.length} lỗi tương thích`
+                ? translate(
+                    {
+                      id: 'pcBuilder.compat.errors',
+                      message: '⚠ {count} lỗi tương thích',
+                    },
+                    {count: errors.length},
+                  )
                 : warnings.length > 0
-                  ? `! ${warnings.length} cảnh báo`
-                  : '✓ Kiểm tra tương thích'}
+                  ? translate(
+                      {
+                        id: 'pcBuilder.compat.warnings',
+                        message: '! {count} cảnh báo',
+                      },
+                      {count: warnings.length},
+                    )
+                  : translate({
+                      id: 'pcBuilder.compat.checkTitle',
+                      message: '✓ Kiểm tra tương thích',
+                    })}
             </h3>
 
             {issues.length === 0 ? (
-              <p>Chưa phát hiện vấn đề trong các linh kiện đã chọn.</p>
+              <p>
+                {translate({
+                  id: 'pcBuilder.compat.noIssues',
+                  message:
+                    'Chưa phát hiện vấn đề trong các linh kiện đã chọn.',
+                })}
+              </p>
             ) : (
               issues.map((issue, index) => (
                 <div
@@ -1230,7 +1551,10 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
               onClick={shareBuild}
               disabled={errors.length > 0}
             >
-              ↗ Chia sẻ cấu hình
+              {translate({
+                id: 'pcBuilder.actions.share',
+                message: '↗ Chia sẻ cấu hình',
+              })}
             </button>
             <button
               type="button"
@@ -1238,20 +1562,29 @@ export default function PCBuilder({catalog = hardwareCatalog}: Props) {
               onClick={exportBuild}
               disabled={errors.length > 0}
             >
-              ↓ Xuất file JSON
+              {translate({
+                id: 'pcBuilder.actions.export',
+                message: '↓ Xuất file JSON',
+              })}
             </button>
             <button
               type="button"
               className={styles.resetButton}
               onClick={resetBuild}
             >
-              Xóa cấu hình
+              {translate({
+                id: 'pcBuilder.actions.reset',
+                message: 'Xóa cấu hình',
+              })}
             </button>
           </div>
 
           <p className={styles.disclaimer}>
-            Giá chỉ mang tính tham khảo. Hãy kiểm tra tồn kho, giá bán và thông
-            số thực tế tại nhà cung cấp trước khi mua.
+            {translate({
+              id: 'pcBuilder.disclaimer',
+              message:
+                'Giá chỉ mang tính tham khảo. Hãy kiểm tra tồn kho, giá bán và thông số thực tế tại nhà cung cấp trước khi mua.',
+            })}
           </p>
         </aside>
       </div>
