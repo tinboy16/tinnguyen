@@ -320,5 +320,229 @@
   "theme.unlistedContent.message": {
     "message": "This page is unlisted. Search engines will not index it, and only users having a direct link can access it.",
     "description": "The unlisted content banner message"
+  },
+  "homepage.category.education.description": {
+    "message": "Materials and content for teaching computer science and learning activities.",
+    "description": "Homepage category card description for the Education section"
+  },
+  "homepage.category.education.title": {
+    "message": "Education",
+    "description": "Homepage category card title for the Education section"
+  },
+  "homepage.category.experience.description": {
+    "message": "Notes and lessons learned from studying, teaching and building projects.",
+    "description": "Homepage category card description for the Experience section"
+  },
+  "homepage.category.experience.title": {
+    "message": "Experience",
+    "description": "Homepage category card title for the Experience section"
+  },
+  "homepage.category.projects.description": {
+    "message": "Personal projects in programming, electronics, STEM and technology.",
+    "description": "Homepage category card description for the Projects section"
+  },
+  "homepage.category.projects.title": {
+    "message": "Projects",
+    "description": "Homepage category card title for the Projects section"
+  },
+  "homepage.category.python.description": {
+    "message": "Learn Python from beginner to advanced, with examples and hands-on projects.",
+    "description": "Homepage category card description for the Python section"
+  },
+  "homepage.category.python.title": {
+    "message": "Python",
+    "description": "Homepage category card title for the Python section"
+  },
+  "homepage.category.stem.description": {
+    "message": "Arduino, electronics, IoT and hands-on technology projects.",
+    "description": "Homepage category card description for the STEM section"
+  },
+  "homepage.category.stem.title": {
+    "message": "STEM & Technology",
+    "description": "Homepage category card title for the STEM section"
+  },
+  "homepage.category.web.description": {
+    "message": "Knowledge and experience in building websites, front-end, back-end and web systems.",
+    "description": "Homepage category card description for the Web Development section"
+  },
+  "homepage.category.web.title": {
+    "message": "Web Development",
+    "description": "Homepage category card title for the Web Development section"
+  },
+  "homepage.cta.button": {
+    "message": "Explore the blog",
+    "description": "Homepage closing call-to-action button label"
+  },
+  "homepage.cta.description": {
+    "message": "Explore the articles, documentation and projects on this site.",
+    "description": "Homepage closing call-to-action description"
+  },
+  "homepage.cta.eyebrow": {
+    "message": "THANKS FOR STOPPING BY",
+    "description": "Homepage closing call-to-action: small uppercase label"
+  },
+  "homepage.cta.title": {
+    "message": "Let's learn and explore technology together.",
+    "description": "Homepage closing call-to-action heading"
+  },
+  "homepage.explore.description": {
+    "message": "Topics I study, teach and practise.",
+    "description": "Homepage categories section description"
+  },
+  "homepage.explore.eyebrow": {
+    "message": "EXPLORE",
+    "description": "Homepage categories section: small uppercase label"
+  },
+  "homepage.explore.title": {
+    "message": "Knowledge & Documentation",
+    "description": "Homepage categories section heading"
+  },
+  "homepage.hero.code.role": {
+    "message": "Computer Science teacher",
+    "description": "Homepage hero code card: value of the role property"
+  },
+  "homepage.hero.greeting": {
+    "message": "👋 Hi, I'm",
+    "description": "Homepage hero greeting line, displayed above the name"
+  },
+  "homepage.hero.introBody": {
+    "message": "This is where I share knowledge, documentation, experience and projects about",
+    "description": "Homepage hero introduction: what this website is about"
+  },
+  "homepage.hero.introLead": {
+    "message": "I'm a",
+    "description": "Homepage hero introduction: words before the job title"
+  },
+  "homepage.hero.introTopics": {
+    "message": "Python, the web, Arduino, STEM and technology",
+    "description": "Homepage hero introduction: list of topics, rendered in bold"
+  },
+  "homepage.hero.primaryCta": {
+    "message": "Read the blog",
+    "description": "Homepage hero primary button label"
+  },
+  "homepage.hero.role": {
+    "message": "Computer Science teacher",
+    "description": "Homepage hero introduction: job title, rendered in bold"
+  },
+  "homepage.hero.secondaryCta": {
+    "message": "Introduction",
+    "description": "Homepage hero secondary button label"
+  },
+  "homepage.meta.description": {
+    "message": "Personal website of Nguyễn Thương Tín – a Computer Science teacher in Bảo Lộc, Lâm Đồng. Sharing knowledge about Python, programming, the web, Arduino, STEM, electronics and technology projects.",
+    "description": "Homepage meta description (SEO)"
+  },
+  "homepage.meta.title": {
+    "message": "Nguyễn Thương Tín | Computer Science Teacher, Python and STEM",
+    "description": "Homepage page title (SEO)"
+  },
+  "homepage.post.python.category": {
+    "message": "Python",
+    "description": "Homepage featured post category label: Python"
+  },
+  "homepage.post.python.description": {
+    "message": "The first concepts you need to start learning and writing Python programs.",
+    "description": "Homepage featured post description: getting started with Python"
+  },
+  "homepage.post.python.title": {
+    "message": "Getting Started with Python Programming",
+    "description": "Homepage featured post title: getting started with Python"
+  },
+  "homepage.post.stem.category": {
+    "message": "STEM",
+    "description": "Homepage featured post category label: STEM"
+  },
+  "homepage.post.stem.description": {
+    "message": "Ideas and STEM projects that combine computer science, electronics and technology.",
+    "description": "Homepage featured post description: hands-on STEM projects"
+  },
+  "homepage.post.stem.title": {
+    "message": "Hands-On STEM Projects",
+    "description": "Homepage featured post title: hands-on STEM projects"
+  },
+  "homepage.post.web.category": {
+    "message": "Web",
+    "description": "Homepage featured post category label: Web"
+  },
+  "homepage.post.web.description": {
+    "message": "Notes and experience from building a documentation website with Docusaurus.",
+    "description": "Homepage featured post description: building a website with Docusaurus"
+  },
+  "homepage.post.web.title": {
+    "message": "Building a Website with Docusaurus",
+    "description": "Homepage featured post title: building a website with Docusaurus"
+  },
+  "homepage.posts.eyebrow": {
+    "message": "BLOG",
+    "description": "Homepage featured posts section: small uppercase label"
+  },
+  "homepage.posts.readMore": {
+    "message": "Read more →",
+    "description": "Homepage featured post card: read more link label"
+  },
+  "homepage.posts.title": {
+    "message": "Featured Content",
+    "description": "Homepage featured posts section heading"
+  },
+  "homepage.posts.viewAll": {
+    "message": "View all →",
+    "description": "Homepage featured posts: link to the blog index"
+  },
+  "homepage.projects.description": {
+    "message": "Projects I am currently building and experimenting with.",
+    "description": "Homepage projects section description"
+  },
+  "homepage.projects.eyebrow": {
+    "message": "PROJECTS",
+    "description": "Homepage projects section: small uppercase label"
+  },
+  "homepage.projects.stem.description": {
+    "message": "STEM models, Arduino, electronics and hands-on projects.",
+    "description": "Homepage project card description: STEM and Arduino"
+  },
+  "homepage.projects.stem.title": {
+    "message": "STEM & Arduino",
+    "description": "Homepage project card title: STEM and Arduino"
+  },
+  "homepage.projects.technology.description": {
+    "message": "Linux, Docker, IoT and other technologies I am exploring and practising.",
+    "description": "Homepage project card description: technology"
+  },
+  "homepage.projects.technology.title": {
+    "message": "Technology",
+    "description": "Homepage project card title: technology"
+  },
+  "homepage.projects.title": {
+    "message": "Projects in Progress",
+    "description": "Homepage projects section heading"
+  },
+  "homepage.projects.website.description": {
+    "message": "Website and application projects that support learning and practising programming.",
+    "description": "Homepage project card description: websites and programming"
+  },
+  "homepage.projects.website.title": {
+    "message": "Websites & Programming",
+    "description": "Homepage project card title: websites and programming"
+  },
+  "homepage.python.code": {
+    "message": "def introduce():\n    print(\"Hello everyone!\")\n    print(\"I am a Computer Science teacher.\")\n    print(\"I am learning and practising Python.\")\n\n\nintroduce()\n",
+    "description": "Python code sample preloaded in the homepage code editor"
+  },
+  "homepage.python.description": {
+    "message": "Run a simple Python snippet right here and explore the programming docs on this site.",
+    "description": "Homepage Python section description"
+  },
+  "homepage.python.eyebrow": {
+    "message": "CODING CORNER",
+    "description": "Homepage Python section: small uppercase label"
+  },
+  "homepage.python.link": {
+    "message": "Browse the Python docs →",
+    "description": "Homepage Python section: link to the Python documentation"
+  },
+  "homepage.python.title": {
+    "message": "Learn Python by Doing 🐍",
+    "description": "Homepage Python section heading"
   }
 }
